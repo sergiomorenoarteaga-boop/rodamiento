@@ -1,22 +1,111 @@
 // ========================================
-// BASE DE DATOS COMPLETA DE RODAMIENTOS
-// Modelos más comunes en industria
+// BASE DE DATOS DE RODAMIENTOS (v2)
+// dataQuality: 'ref'    = geometría de una tabla de referencia (SKF/FAG)
+//              'approx' = geometría estimada: confirmar con la ficha del fabricante
+// Las frecuencias (múltiplos de la velocidad de giro) se calculan con la geometría:
+//   BPFO = Z/2·(1-d/Dp·cosα)   BPFI = Z/2·(1+d/Dp·cosα)
+//   BSF = Dp/(2d)·(1-(d/Dp·cosα)²)   FTF = ½·(1-d/Dp·cosα)
 // ========================================
 window.bearingDatabase = {
-    
-    // ========================================
-    // SERIE 6000 (LIGEROS - Maquinaria pequeña)
-    // ========================================
+
+    // SERIE 6 (miniatura y 6000-6010)
+    "608": {
+        name: "SKF 608",
+        type: "Rodamiento de bolas",
+        innerDiameter: 8,
+        outerDiameter: 22,
+        width: 7,
+        pitchDiameter: 15,
+        ballCount: 7,
+        ballDiameter: 4.2,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.520, BPFI: 4.480, BSF: 1.646, FTF: 0.3600 }
+    },
+    "609": {
+        name: "SKF 609",
+        type: "Rodamiento de bolas",
+        innerDiameter: 9,
+        outerDiameter: 24,
+        width: 7,
+        pitchDiameter: 16.5,
+        ballCount: 7,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.545, BPFI: 4.455, BSF: 1.697, FTF: 0.3636 }
+    },
+    "625": {
+        name: "SKF 625",
+        type: "Rodamiento de bolas",
+        innerDiameter: 5,
+        outerDiameter: 16,
+        width: 5,
+        pitchDiameter: 10.5,
+        ballCount: 6,
+        ballDiameter: 3.3,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.057, BPFI: 3.943, BSF: 1.434, FTF: 0.3429 }
+    },
+    "626": {
+        name: "SKF 626",
+        type: "Rodamiento de bolas",
+        innerDiameter: 6,
+        outerDiameter: 19,
+        width: 6,
+        pitchDiameter: 12.5,
+        ballCount: 6,
+        ballDiameter: 3.9,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.064, BPFI: 3.936, BSF: 1.447, FTF: 0.3440 }
+    },
+    "627": {
+        name: "SKF 627",
+        type: "Rodamiento de bolas",
+        innerDiameter: 7,
+        outerDiameter: 22,
+        width: 7,
+        pitchDiameter: 14.5,
+        ballCount: 6,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.069, BPFI: 3.931, BSF: 1.456, FTF: 0.3448 }
+    },
+    "629": {
+        name: "SKF 629",
+        type: "Rodamiento de bolas",
+        innerDiameter: 9,
+        outerDiameter: 26,
+        width: 8,
+        pitchDiameter: 17.5,
+        ballCount: 6,
+        ballDiameter: 5.1,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.126, BPFI: 3.874, BSF: 1.570, FTF: 0.3543 }
+    },
     "6000": {
         name: "SKF 6000",
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 26,
         width: 8,
+        pitchDiameter: 18,
         ballCount: 6,
         ballDiameter: 4.76,
         contactAngle: 0,
-        frequencies: { BPFO: 2.40, BPFI: 3.60, BSF: 1.66, FTF: 0.40 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.207, BPFI: 3.793, BSF: 1.759, FTF: 0.3678 }
     },
     "6001": {
         name: "SKF 6001",
@@ -24,10 +113,13 @@ window.bearingDatabase = {
         innerDiameter: 12,
         outerDiameter: 28,
         width: 8,
+        pitchDiameter: 20,
         ballCount: 6,
         ballDiameter: 5.16,
         contactAngle: 0,
-        frequencies: { BPFO: 2.40, BPFI: 3.60, BSF: 1.66, FTF: 0.40 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.226, BPFI: 3.774, BSF: 1.809, FTF: 0.3710 }
     },
     "6002": {
         name: "SKF 6002",
@@ -35,10 +127,13 @@ window.bearingDatabase = {
         innerDiameter: 15,
         outerDiameter: 32,
         width: 9,
+        pitchDiameter: 23.5,
         ballCount: 6,
         ballDiameter: 5.95,
         contactAngle: 0,
-        frequencies: { BPFO: 2.40, BPFI: 3.60, BSF: 1.66, FTF: 0.40 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.240, BPFI: 3.760, BSF: 1.848, FTF: 0.3734 }
     },
     "6003": {
         name: "SKF 6003",
@@ -46,10 +141,13 @@ window.bearingDatabase = {
         innerDiameter: 17,
         outerDiameter: 35,
         width: 10,
+        pitchDiameter: 26,
         ballCount: 7,
         ballDiameter: 5.95,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.699, BPFI: 4.301, BSF: 2.070, FTF: 0.3856 }
     },
     "6004": {
         name: "SKF 6004",
@@ -57,10 +155,13 @@ window.bearingDatabase = {
         innerDiameter: 20,
         outerDiameter: 42,
         width: 12,
+        pitchDiameter: 31,
         ballCount: 7,
         ballDiameter: 7.14,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.694, BPFI: 4.306, BSF: 2.056, FTF: 0.3848 }
     },
     "6005": {
         name: "SKF 6005",
@@ -68,10 +169,13 @@ window.bearingDatabase = {
         innerDiameter: 25,
         outerDiameter: 47,
         width: 12,
+        pitchDiameter: 36,
         ballCount: 7,
         ballDiameter: 7.94,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 2.728, BPFI: 4.272, BSF: 2.157, FTF: 0.3897 }
     },
     "6006": {
         name: "SKF 6006",
@@ -79,10 +183,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 55,
         width: 13,
+        pitchDiameter: 42.5,
         ballCount: 8,
         ballDiameter: 7.94,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.253, BPFI: 4.747, BSF: 2.583, FTF: 0.4066 }
     },
     "6007": {
         name: "SKF 6007",
@@ -90,10 +197,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 62,
         width: 14,
+        pitchDiameter: 48.5,
         ballCount: 8,
         ballDiameter: 9.52,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.215, BPFI: 4.785, BSF: 2.449, FTF: 0.4019 }
     },
     "6008": {
         name: "SKF 6008",
@@ -101,10 +211,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 68,
         width: 15,
+        pitchDiameter: 54,
         ballCount: 8,
         ballDiameter: 10.32,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.236, BPFI: 4.764, BSF: 2.521, FTF: 0.4044 }
     },
     "6009": {
         name: "SKF 6009",
@@ -112,10 +225,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 75,
         width: 16,
+        pitchDiameter: 60,
         ballCount: 9,
         ballDiameter: 10.32,
         contactAngle: 0,
-        frequencies: { BPFO: 3.58, BPFI: 5.42, BSF: 2.32, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.726, BPFI: 5.274, BSF: 2.821, FTF: 0.4140 }
     },
     "6010": {
         name: "SKF 6010",
@@ -123,25 +239,29 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 80,
         width: 16,
+        pitchDiameter: 65,
         ballCount: 9,
         ballDiameter: 11.11,
         contactAngle: 0,
-        frequencies: { BPFO: 3.58, BPFI: 5.42, BSF: 2.32, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.731, BPFI: 5.269, BSF: 2.840, FTF: 0.4145 }
     },
 
-    // ========================================
-    // SERIE 6200 (MÁS COMUNES - Uso general)
-    // ========================================
+    // SERIE 6200
     "6200": {
         name: "SKF 6200",
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 30,
         width: 9,
-        ballCount: 7,
-        ballDiameter: 6.35,
+        pitchDiameter: 20,
+        ballCount: 8,
+        ballDiameter: 4.76,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.048, BPFI: 4.952, BSF: 1.982, FTF: 0.3810 }
     },
     "6201": {
         name: "SKF 6201",
@@ -149,10 +269,13 @@ window.bearingDatabase = {
         innerDiameter: 12,
         outerDiameter: 32,
         width: 10,
+        pitchDiameter: 22,
         ballCount: 7,
-        ballDiameter: 6.75,
+        ballDiameter: 5.95,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 2.553, BPFI: 4.447, BSF: 1.714, FTF: 0.3648 }
     },
     "6202": {
         name: "SKF 6202",
@@ -160,10 +283,13 @@ window.bearingDatabase = {
         innerDiameter: 15,
         outerDiameter: 35,
         width: 11,
-        ballCount: 7,
-        ballDiameter: 7.14,
+        pitchDiameter: 25,
+        ballCount: 8,
+        ballDiameter: 5.95,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.048, BPFI: 4.952, BSF: 1.982, FTF: 0.3810 }
     },
     "6203": {
         name: "SKF 6203",
@@ -171,10 +297,13 @@ window.bearingDatabase = {
         innerDiameter: 17,
         outerDiameter: 40,
         width: 12,
+        pitchDiameter: 28.5,
         ballCount: 8,
-        ballDiameter: 7.14,
+        ballDiameter: 6.75,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.053, BPFI: 4.947, BSF: 1.993, FTF: 0.3816 }
     },
     "6204": {
         name: "SKF 6204",
@@ -182,10 +311,13 @@ window.bearingDatabase = {
         innerDiameter: 20,
         outerDiameter: 47,
         width: 14,
+        pitchDiameter: 33.5,
         ballCount: 8,
         ballDiameter: 7.94,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.052, BPFI: 4.948, BSF: 1.991, FTF: 0.3815 }
     },
     "6205": {
         name: "SKF 6205",
@@ -193,10 +325,13 @@ window.bearingDatabase = {
         innerDiameter: 25,
         outerDiameter: 52,
         width: 15,
+        pitchDiameter: 38.5,
         ballCount: 9,
         ballDiameter: 7.94,
         contactAngle: 0,
-        frequencies: { BPFO: 3.58, BPFI: 5.42, BSF: 2.32, FTF: 0.398 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.572, BPFI: 5.428, BSF: 2.321, FTF: 0.3969 }
     },
     "6206": {
         name: "SKF 6206",
@@ -204,10 +339,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 62,
         width: 16,
+        pitchDiameter: 46,
         ballCount: 9,
-        ballDiameter: 9.52,
+        ballDiameter: 9.53,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.568, BPFI: 5.432, BSF: 2.310, FTF: 0.3964 }
     },
     "6207": {
         name: "SKF 6207",
@@ -215,10 +353,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 72,
         width: 17,
+        pitchDiameter: 53.5,
         ballCount: 9,
         ballDiameter: 11.11,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.566, BPFI: 5.434, BSF: 2.304, FTF: 0.3962 }
     },
     "6208": {
         name: "SKF 6208",
@@ -226,10 +367,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 80,
         width: 18,
+        pitchDiameter: 60,
         ballCount: 9,
-        ballDiameter: 12.7,
+        ballDiameter: 11.91,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.607, BPFI: 5.393, BSF: 2.420, FTF: 0.4007 }
     },
     "6209": {
         name: "SKF 6209",
@@ -237,10 +381,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 85,
         width: 19,
-        ballCount: 9,
-        ballDiameter: 12.7,
+        pitchDiameter: 65,
+        ballCount: 10,
+        ballDiameter: 11.91,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 4.084, BPFI: 5.916, BSF: 2.637, FTF: 0.4084 }
     },
     "6210": {
         name: "SKF 6210",
@@ -248,10 +395,13 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 90,
         width: 20,
-        ballCount: 9,
-        ballDiameter: 13.49,
+        pitchDiameter: 70,
+        ballCount: 10,
+        ballDiameter: 12.7,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 4.093, BPFI: 5.907, BSF: 2.665, FTF: 0.4093 }
     },
     "6211": {
         name: "SKF 6211",
@@ -259,10 +409,13 @@ window.bearingDatabase = {
         innerDiameter: 55,
         outerDiameter: 100,
         width: 21,
+        pitchDiameter: 77.5,
         ballCount: 10,
         ballDiameter: 14.29,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.078, BPFI: 5.922, BSF: 2.619, FTF: 0.4078 }
     },
     "6212": {
         name: "SKF 6212",
@@ -270,10 +423,13 @@ window.bearingDatabase = {
         innerDiameter: 60,
         outerDiameter: 110,
         width: 22,
+        pitchDiameter: 85,
         ballCount: 10,
         ballDiameter: 15.88,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.066, BPFI: 5.934, BSF: 2.583, FTF: 0.4066 }
     },
     "6213": {
         name: "SKF 6213",
@@ -281,10 +437,13 @@ window.bearingDatabase = {
         innerDiameter: 65,
         outerDiameter: 120,
         width: 23,
+        pitchDiameter: 92.5,
         ballCount: 11,
         ballDiameter: 15.88,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.556, BPFI: 6.444, BSF: 2.827, FTF: 0.4142 }
     },
     "6214": {
         name: "SKF 6214",
@@ -292,10 +451,13 @@ window.bearingDatabase = {
         innerDiameter: 70,
         outerDiameter: 125,
         width: 24,
+        pitchDiameter: 97.5,
         ballCount: 11,
         ballDiameter: 17.46,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.515, BPFI: 6.485, BSF: 2.703, FTF: 0.4105 }
     },
     "6215": {
         name: "SKF 6215",
@@ -303,10 +465,13 @@ window.bearingDatabase = {
         innerDiameter: 75,
         outerDiameter: 130,
         width: 25,
+        pitchDiameter: 102.5,
         ballCount: 11,
         ballDiameter: 17.46,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.563, BPFI: 6.437, BSF: 2.850, FTF: 0.4148 }
     },
     "6216": {
         name: "SKF 6216",
@@ -314,25 +479,85 @@ window.bearingDatabase = {
         innerDiameter: 80,
         outerDiameter: 140,
         width: 26,
+        pitchDiameter: 110,
         ballCount: 12,
         ballDiameter: 17.46,
         contactAngle: 0,
-        frequencies: { BPFO: 4.68, BPFI: 7.32, BSF: 2.81, FTF: 0.39 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.048, BPFI: 6.952, BSF: 3.071, FTF: 0.4206 }
+    },
+    "6217": {
+        name: "SKF 6217",
+        type: "Rodamiento de bolas",
+        innerDiameter: 85,
+        outerDiameter: 150,
+        width: 28,
+        pitchDiameter: 117.5,
+        ballCount: 11,
+        ballDiameter: 19.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 4.587, BPFI: 6.413, BSF: 2.930, FTF: 0.4170 }
+    },
+    "6218": {
+        name: "SKF 6218",
+        type: "Rodamiento de bolas",
+        innerDiameter: 90,
+        outerDiameter: 160,
+        width: 30,
+        pitchDiameter: 125,
+        ballCount: 11,
+        ballDiameter: 21,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 4.576, BPFI: 6.424, BSF: 2.892, FTF: 0.4160 }
+    },
+    "6219": {
+        name: "SKF 6219",
+        type: "Rodamiento de bolas",
+        innerDiameter: 95,
+        outerDiameter: 170,
+        width: 32,
+        pitchDiameter: 132.5,
+        ballCount: 11,
+        ballDiameter: 22.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 4.566, BPFI: 6.434, BSF: 2.860, FTF: 0.4151 }
+    },
+    "6220": {
+        name: "SKF 6220",
+        type: "Rodamiento de bolas",
+        innerDiameter: 100,
+        outerDiameter: 180,
+        width: 34,
+        pitchDiameter: 140,
+        ballCount: 11,
+        ballDiameter: 24,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 4.557, BPFI: 6.443, BSF: 2.831, FTF: 0.4143 }
     },
 
-    // ========================================
-    // SERIE 6300 (CARGAS MEDIAS - Bombas, motores)
-    // ========================================
+    // SERIE 6300
     "6300": {
         name: "SKF 6300",
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 35,
         width: 11,
-        ballCount: 7,
-        ballDiameter: 7.94,
+        pitchDiameter: 22.5,
+        ballCount: 6,
+        ballDiameter: 7.5,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.000, BPFI: 4.000, BSF: 1.333, FTF: 0.3333 }
     },
     "6301": {
         name: "SKF 6301",
@@ -340,10 +565,13 @@ window.bearingDatabase = {
         innerDiameter: 12,
         outerDiameter: 37,
         width: 12,
-        ballCount: 7,
-        ballDiameter: 7.94,
+        pitchDiameter: 24.5,
+        ballCount: 6,
+        ballDiameter: 7.5,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.082, BPFI: 3.918, BSF: 1.480, FTF: 0.3469 }
     },
     "6302": {
         name: "SKF 6302",
@@ -351,10 +579,13 @@ window.bearingDatabase = {
         innerDiameter: 15,
         outerDiameter: 42,
         width: 13,
-        ballCount: 7,
-        ballDiameter: 8.73,
+        pitchDiameter: 28.5,
+        ballCount: 6,
+        ballDiameter: 8.1,
         contactAngle: 0,
-        frequencies: { BPFO: 2.82, BPFI: 4.18, BSF: 1.99, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.147, BPFI: 3.853, BSF: 1.617, FTF: 0.3579 }
     },
     "6303": {
         name: "SKF 6303",
@@ -362,10 +593,13 @@ window.bearingDatabase = {
         innerDiameter: 17,
         outerDiameter: 47,
         width: 14,
-        ballCount: 8,
-        ballDiameter: 9.52,
+        pitchDiameter: 32,
+        ballCount: 6,
+        ballDiameter: 9,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.156, BPFI: 3.844, BSF: 1.637, FTF: 0.3594 }
     },
     "6304": {
         name: "SKF 6304",
@@ -373,10 +607,13 @@ window.bearingDatabase = {
         innerDiameter: 20,
         outerDiameter: 52,
         width: 15,
+        pitchDiameter: 36,
         ballCount: 7,
-        ballDiameter: 11.11,
+        ballDiameter: 9.6,
         contactAngle: 0,
-        frequencies: { BPFO: 2.821, BPFI: 4.179, BSF: 1.994, FTF: 0.403 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.567, BPFI: 4.433, BSF: 1.742, FTF: 0.3667 }
     },
     "6305": {
         name: "SKF 6305",
@@ -384,10 +621,13 @@ window.bearingDatabase = {
         innerDiameter: 25,
         outerDiameter: 62,
         width: 17,
-        ballCount: 8,
-        ballDiameter: 11.11,
+        pitchDiameter: 43.5,
+        ballCount: 7,
+        ballDiameter: 11.51,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 2.574, BPFI: 4.426, BSF: 1.757, FTF: 0.3677 }
     },
     "6306": {
         name: "SKF 6306",
@@ -395,10 +635,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 72,
         width: 19,
+        pitchDiameter: 51,
         ballCount: 8,
-        ballDiameter: 13.49,
+        ballDiameter: 11.91,
         contactAngle: 0,
-        frequencies: { BPFO: 3.18, BPFI: 4.82, BSF: 2.15, FTF: 0.398 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.066, BPFI: 4.934, BSF: 2.024, FTF: 0.3832 }
     },
     "6307": {
         name: "SKF 6307",
@@ -406,10 +649,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 80,
         width: 21,
-        ballCount: 9,
+        pitchDiameter: 57.5,
+        ballCount: 8,
         ballDiameter: 13.49,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.062, BPFI: 4.938, BSF: 2.014, FTF: 0.3827 }
     },
     "6308": {
         name: "SKF 6308",
@@ -417,10 +663,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 90,
         width: 23,
-        ballCount: 9,
+        pitchDiameter: 65,
+        ballCount: 8,
         ballDiameter: 15.08,
         contactAngle: 0,
-        frequencies: { BPFO: 3.57, BPFI: 5.43, BSF: 2.32, FTF: 0.397 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.072, BPFI: 4.928, BSF: 2.039, FTF: 0.3840 }
     },
     "6309": {
         name: "SKF 6309",
@@ -428,10 +677,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 100,
         width: 25,
-        ballCount: 10,
-        ballDiameter: 15.88,
+        pitchDiameter: 72.5,
+        ballCount: 8,
+        ballDiameter: 17.46,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.037, BPFI: 4.963, BSF: 1.956, FTF: 0.3796 }
     },
     "6310": {
         name: "SKF 6310",
@@ -439,10 +691,13 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 110,
         width: 27,
-        ballCount: 10,
-        ballDiameter: 17.46,
+        pitchDiameter: 80,
+        ballCount: 8,
+        ballDiameter: 19.05,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 3.047, BPFI: 4.952, BSF: 1.981, FTF: 0.3809 }
     },
     "6311": {
         name: "SKF 6311",
@@ -450,10 +705,13 @@ window.bearingDatabase = {
         innerDiameter: 55,
         outerDiameter: 120,
         width: 29,
-        ballCount: 11,
-        ballDiameter: 17.46,
+        pitchDiameter: 87.5,
+        ballCount: 8,
+        ballDiameter: 19.5,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.109, BPFI: 4.891, BSF: 2.132, FTF: 0.3886 }
     },
     "6312": {
         name: "SKF 6312",
@@ -461,10 +719,13 @@ window.bearingDatabase = {
         innerDiameter: 60,
         outerDiameter: 130,
         width: 31,
-        ballCount: 11,
-        ballDiameter: 19.05,
+        pitchDiameter: 95,
+        ballCount: 8,
+        ballDiameter: 21,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.116, BPFI: 4.884, BSF: 2.151, FTF: 0.3895 }
     },
     "6313": {
         name: "SKF 6313",
@@ -472,10 +733,13 @@ window.bearingDatabase = {
         innerDiameter: 65,
         outerDiameter: 140,
         width: 33,
-        ballCount: 12,
-        ballDiameter: 19.05,
+        pitchDiameter: 102.5,
+        ballCount: 8,
+        ballDiameter: 22.5,
         contactAngle: 0,
-        frequencies: { BPFO: 4.68, BPFI: 7.32, BSF: 2.81, FTF: 0.39 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.122, BPFI: 4.878, BSF: 2.168, FTF: 0.3902 }
     },
     "6314": {
         name: "SKF 6314",
@@ -483,10 +747,13 @@ window.bearingDatabase = {
         innerDiameter: 70,
         outerDiameter: 150,
         width: 35,
-        ballCount: 12,
-        ballDiameter: 20.64,
+        pitchDiameter: 110,
+        ballCount: 8,
+        ballDiameter: 24,
         contactAngle: 0,
-        frequencies: { BPFO: 4.68, BPFI: 7.32, BSF: 2.81, FTF: 0.39 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.127, BPFI: 4.873, BSF: 2.183, FTF: 0.3909 }
     },
     "6315": {
         name: "SKF 6315",
@@ -494,10 +761,13 @@ window.bearingDatabase = {
         innerDiameter: 75,
         outerDiameter: 160,
         width: 37,
-        ballCount: 13,
-        ballDiameter: 20.64,
+        pitchDiameter: 117.5,
+        ballCount: 8,
+        ballDiameter: 25.5,
         contactAngle: 0,
-        frequencies: { BPFO: 5.04, BPFI: 7.96, BSF: 2.97, FTF: 0.388 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.132, BPFI: 4.868, BSF: 2.195, FTF: 0.3915 }
     },
     "6316": {
         name: "SKF 6316",
@@ -505,25 +775,85 @@ window.bearingDatabase = {
         innerDiameter: 80,
         outerDiameter: 170,
         width: 39,
-        ballCount: 13,
-        ballDiameter: 22.23,
+        pitchDiameter: 125,
+        ballCount: 8,
+        ballDiameter: 27,
         contactAngle: 0,
-        frequencies: { BPFO: 5.04, BPFI: 7.96, BSF: 2.97, FTF: 0.388 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.136, BPFI: 4.864, BSF: 2.207, FTF: 0.3920 }
+    },
+    "6317": {
+        name: "SKF 6317",
+        type: "Rodamiento de bolas",
+        innerDiameter: 85,
+        outerDiameter: 180,
+        width: 41,
+        pitchDiameter: 132.5,
+        ballCount: 8,
+        ballDiameter: 28.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.140, BPFI: 4.860, BSF: 2.217, FTF: 0.3925 }
+    },
+    "6318": {
+        name: "SKF 6318",
+        type: "Rodamiento de bolas",
+        innerDiameter: 90,
+        outerDiameter: 190,
+        width: 43,
+        pitchDiameter: 140,
+        ballCount: 9,
+        ballDiameter: 30,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.536, BPFI: 5.464, BSF: 2.226, FTF: 0.3929 }
+    },
+    "6319": {
+        name: "SKF 6319",
+        type: "Rodamiento de bolas",
+        innerDiameter: 95,
+        outerDiameter: 200,
+        width: 45,
+        pitchDiameter: 147.5,
+        ballCount: 9,
+        ballDiameter: 31.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.539, BPFI: 5.461, BSF: 2.234, FTF: 0.3932 }
+    },
+    "6320": {
+        name: "SKF 6320",
+        type: "Rodamiento de bolas",
+        innerDiameter: 100,
+        outerDiameter: 215,
+        width: 47,
+        pitchDiameter: 157.5,
+        ballCount: 8,
+        ballDiameter: 34.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.124, BPFI: 4.876, BSF: 2.173, FTF: 0.3905 }
     },
 
-    // ========================================
-    // SERIE 6400 (CARGAS ALTAS - Maquinaria pesada)
-    // ========================================
+    // SERIE 6400
     "6403": {
         name: "SKF 6403",
         type: "Rodamiento de bolas",
         innerDiameter: 17,
         outerDiameter: 62,
         width: 17,
-        ballCount: 10,
-        ballDiameter: 11.11,
+        pitchDiameter: 39.5,
+        ballCount: 6,
+        ballDiameter: 11.7,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.111, BPFI: 3.889, BSF: 1.540, FTF: 0.3519 }
     },
     "6404": {
         name: "SKF 6404",
@@ -531,10 +861,13 @@ window.bearingDatabase = {
         innerDiameter: 20,
         outerDiameter: 72,
         width: 19,
-        ballCount: 10,
-        ballDiameter: 13.49,
+        pitchDiameter: 46,
+        ballCount: 6,
+        ballDiameter: 13.52,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.118, BPFI: 3.882, BSF: 1.554, FTF: 0.3530 }
     },
     "6405": {
         name: "SKF 6405",
@@ -542,10 +875,13 @@ window.bearingDatabase = {
         innerDiameter: 25,
         outerDiameter: 80,
         width: 21,
-        ballCount: 10,
-        ballDiameter: 14.29,
+        pitchDiameter: 52.5,
+        ballCount: 7,
+        ballDiameter: 14.3,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.547, BPFI: 4.453, BSF: 1.699, FTF: 0.3638 }
     },
     "6406": {
         name: "SKF 6406",
@@ -553,10 +889,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 90,
         width: 23,
-        ballCount: 11,
-        ballDiameter: 15.88,
+        pitchDiameter: 60,
+        ballCount: 7,
+        ballDiameter: 15.6,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.590, BPFI: 4.410, BSF: 1.793, FTF: 0.3700 }
     },
     "6407": {
         name: "SKF 6407",
@@ -564,10 +903,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 100,
         width: 25,
-        ballCount: 11,
-        ballDiameter: 17.46,
+        pitchDiameter: 67.5,
+        ballCount: 7,
+        ballDiameter: 16.9,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 2.624, BPFI: 4.376, BSF: 1.872, FTF: 0.3748 }
     },
     "6408": {
         name: "SKF 6408",
@@ -575,26 +917,57 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 110,
         width: 27,
-        ballCount: 12,
-        ballDiameter: 17.46,
+        pitchDiameter: 75,
+        ballCount: 8,
+        ballDiameter: 18.2,
         contactAngle: 0,
-        frequencies: { BPFO: 4.68, BPFI: 7.32, BSF: 2.81, FTF: 0.39 }
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.029, BPFI: 4.971, BSF: 1.939, FTF: 0.3787 }
+    },
+    "6409": {
+        name: "SKF 6409",
+        type: "Rodamiento de bolas",
+        innerDiameter: 45,
+        outerDiameter: 120,
+        width: 29,
+        pitchDiameter: 82.5,
+        ballCount: 8,
+        ballDiameter: 19.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.055, BPFI: 4.945, BSF: 1.997, FTF: 0.3818 }
+    },
+    "6410": {
+        name: "SKF 6410",
+        type: "Rodamiento de bolas",
+        innerDiameter: 50,
+        outerDiameter: 130,
+        width: 31,
+        pitchDiameter: 90,
+        ballCount: 8,
+        ballDiameter: 20.8,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 3.076, BPFI: 4.924, BSF: 2.048, FTF: 0.3844 }
     },
 
-    // ========================================
-    // RODAMIENTOS DE CONTACTO ANGULAR (7000 SERIES)
-    // Para altas velocidades y cargas axiales
-    // ========================================
+    // SERIE 7200 CONTACTO ANGULAR
     "7205": {
         name: "SKF 7205 BEGAP",
         type: "Rodamiento de contacto angular",
         innerDiameter: 25,
         outerDiameter: 52,
         width: 15,
+        pitchDiameter: 38.5,
         ballCount: 9,
         ballDiameter: 7.94,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.604, BPFI: 5.396, BSF: 2.328, FTF: 0.4004 }
     },
     "7206": {
         name: "SKF 7206 BEGAP",
@@ -602,10 +975,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 62,
         width: 16,
+        pitchDiameter: 46,
         ballCount: 9,
         ballDiameter: 9.52,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.600, BPFI: 5.400, BSF: 2.319, FTF: 0.4000 }
     },
     "7207": {
         name: "SKF 7207 BEGAP",
@@ -613,10 +989,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 72,
         width: 17,
+        pitchDiameter: 53.5,
         ballCount: 9,
         ballDiameter: 11.11,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.597, BPFI: 5.403, BSF: 2.311, FTF: 0.3997 }
     },
     "7208": {
         name: "SKF 7208 BEGAP",
@@ -624,10 +1003,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 80,
         width: 18,
+        pitchDiameter: 60,
         ballCount: 9,
         ballDiameter: 12.7,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.580, BPFI: 5.420, BSF: 2.263, FTF: 0.3978 }
     },
     "7209": {
         name: "SKF 7209 BEGAP",
@@ -635,10 +1017,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 85,
         width: 19,
+        pitchDiameter: 65,
         ballCount: 9,
         ballDiameter: 12.7,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.651, BPFI: 5.349, BSF: 2.468, FTF: 0.4056 }
     },
     "7210": {
         name: "SKF 7210 BEGAP",
@@ -646,26 +1031,29 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 90,
         width: 20,
+        pitchDiameter: 70,
         ballCount: 9,
         ballDiameter: 13.49,
         contactAngle: 15,
-        frequencies: { BPFO: 3.46, BPFI: 5.54, BSF: 2.24, FTF: 0.404 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 3.662, BPFI: 5.338, BSF: 2.505, FTF: 0.4069 }
     },
 
-    // ========================================
-    // RODAMIENTOS DE RODILLOS CILÍNDRICOS (NU SERIES)
-    // Para cargas radiales muy altas
-    // ========================================
+    // SERIE NU RODILLOS CILÍNDRICOS
     "NU205": {
         name: "SKF NU 205 ECP",
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 25,
         outerDiameter: 52,
         width: 15,
-        ballCount: 10,
+        pitchDiameter: 39,
+        ballCount: 13,
         ballDiameter: 7.5,
         contactAngle: 0,
-        frequencies: { BPFO: 3.95, BPFI: 6.05, BSF: 2.49, FTF: 0.395 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 5.250, BPFI: 7.750, BSF: 2.504, FTF: 0.4038 }
     },
     "NU206": {
         name: "SKF NU 206 ECP",
@@ -673,10 +1061,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 62,
         width: 16,
-        ballCount: 11,
-        ballDiameter: 9.0,
+        pitchDiameter: 46.5,
+        ballCount: 13,
+        ballDiameter: 9,
         contactAngle: 0,
-        frequencies: { BPFO: 4.32, BPFI: 6.68, BSF: 2.65, FTF: 0.393 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 5.242, BPFI: 7.758, BSF: 2.487, FTF: 0.4032 }
     },
     "NU207": {
         name: "SKF NU 207 ECP",
@@ -684,10 +1075,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 72,
         width: 17,
+        pitchDiameter: 53.5,
         ballCount: 12,
-        ballDiameter: 10.0,
+        ballDiameter: 10,
         contactAngle: 0,
-        frequencies: { BPFO: 4.68, BPFI: 7.32, BSF: 2.81, FTF: 0.39 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 4.879, BPFI: 7.121, BSF: 2.582, FTF: 0.4065 }
     },
     "NU208": {
         name: "SKF NU 208 ECP",
@@ -695,10 +1089,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 80,
         width: 18,
-        ballCount: 13,
-        ballDiameter: 11.0,
+        pitchDiameter: 60.5,
+        ballCount: 14,
+        ballDiameter: 11,
         contactAngle: 0,
-        frequencies: { BPFO: 5.04, BPFI: 7.96, BSF: 2.97, FTF: 0.388 }
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 5.727, BPFI: 8.273, BSF: 2.659, FTF: 0.4091 }
     },
     "NU209": {
         name: "SKF NU 209 ECP",
@@ -706,10 +1103,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 85,
         width: 19,
+        pitchDiameter: 65,
         ballCount: 13,
-        ballDiameter: 11.0,
+        ballDiameter: 11,
         contactAngle: 0,
-        frequencies: { BPFO: 5.04, BPFI: 7.96, BSF: 2.97, FTF: 0.388 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.400, BPFI: 7.600, BSF: 2.870, FTF: 0.4154 }
     },
     "NU210": {
         name: "SKF NU 210 ECP",
@@ -717,26 +1117,115 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 90,
         width: 20,
+        pitchDiameter: 70,
         ballCount: 14,
-        ballDiameter: 11.0,
+        ballDiameter: 11,
         contactAngle: 0,
-        frequencies: { BPFO: 5.40, BPFI: 8.60, BSF: 3.13, FTF: 0.386 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.900, BPFI: 8.100, BSF: 3.103, FTF: 0.4214 }
     },
 
-    // ========================================
-    // RODAMIENTOS DE RODILLOS CÓNICOS (32000 SERIES)
-    // Para cargas combinadas (radial + axial)
-    // ========================================
+    // SERIE 30200 RODILLOS CÓNICOS
+    "30205": {
+        name: "SKF 30205",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 25,
+        outerDiameter: 52,
+        width: 16.25,
+        pitchDiameter: 38.5,
+        ballCount: 17,
+        ballDiameter: 6.82,
+        contactAngle: 14,
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 7.039, BPFI: 9.961, BSF: 2.739, FTF: 0.4141 }
+    },
+    "30206": {
+        name: "SKF 30206",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 30,
+        outerDiameter: 62,
+        width: 17.25,
+        pitchDiameter: 46,
+        ballCount: 17,
+        ballDiameter: 8.15,
+        contactAngle: 14,
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 7.039, BPFI: 9.961, BSF: 2.739, FTF: 0.4140 }
+    },
+    "30207": {
+        name: "SKF 30207",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 35,
+        outerDiameter: 72,
+        width: 18.25,
+        pitchDiameter: 53.5,
+        ballCount: 17,
+        ballDiameter: 9.25,
+        contactAngle: 14,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 7.074, BPFI: 9.926, BSF: 2.811, FTF: 0.4161 }
+    },
+    "30208": {
+        name: "SKF 30208",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 40,
+        outerDiameter: 80,
+        width: 19.75,
+        pitchDiameter: 60,
+        ballCount: 17,
+        ballDiameter: 10.55,
+        contactAngle: 14,
+        dataQuality: "ref",
+        source: "vibromera.eu / SKF-FAG",
+        frequencies: { BPFO: 7.050, BPFI: 9.950, BSF: 2.761, FTF: 0.4147 }
+    },
+    "30209": {
+        name: "SKF 30209",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 45,
+        outerDiameter: 85,
+        width: 20.75,
+        pitchDiameter: 65,
+        ballCount: 19,
+        ballDiameter: 10,
+        contactAngle: 14,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 8.082, BPFI: 10.918, BSF: 3.178, FTF: 0.4254 }
+    },
+    "30210": {
+        name: "SKF 30210",
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 50,
+        outerDiameter: 90,
+        width: 21.75,
+        pitchDiameter: 70,
+        ballCount: 21,
+        ballDiameter: 10,
+        contactAngle: 14,
+        dataQuality: "approx",
+        source: "estimado por reglas de proporción",
+        frequencies: { BPFO: 9.045, BPFI: 11.955, BSF: 3.433, FTF: 0.4307 }
+    },
+
+    // SERIE 32000 RODILLOS CÓNICOS
     "32005": {
         name: "SKF 32005 X",
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 25,
         outerDiameter: 47,
         width: 15,
+        pitchDiameter: 36,
         ballCount: 13,
         ballDiameter: 6.5,
         contactAngle: 13,
-        frequencies: { BPFO: 5.04, BPFI: 7.96, BSF: 2.97, FTF: 0.388 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.356, BPFI: 7.644, BSF: 2.684, FTF: 0.4120 }
     },
     "32006": {
         name: "SKF 32006 X",
@@ -744,10 +1233,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 55,
         width: 17,
+        pitchDiameter: 42.5,
         ballCount: 14,
         ballDiameter: 7.5,
         contactAngle: 13,
-        frequencies: { BPFO: 5.40, BPFI: 8.60, BSF: 3.13, FTF: 0.386 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.796, BPFI: 8.204, BSF: 2.750, FTF: 0.4140 }
     },
     "32007": {
         name: "SKF 32007 X",
@@ -755,10 +1247,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 62,
         width: 18,
+        pitchDiameter: 48.5,
         ballCount: 15,
-        ballDiameter: 8.0,
+        ballDiameter: 8,
         contactAngle: 13,
-        frequencies: { BPFO: 5.76, BPFI: 9.24, BSF: 3.28, FTF: 0.384 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 6.295, BPFI: 8.705, BSF: 2.953, FTF: 0.4196 }
     },
     "32008": {
         name: "SKF 32008 X",
@@ -766,10 +1261,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 68,
         width: 19,
+        pitchDiameter: 54,
         ballCount: 16,
         ballDiameter: 8.5,
         contactAngle: 13,
-        frequencies: { BPFO: 6.12, BPFI: 9.88, BSF: 3.43, FTF: 0.382 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 6.773, BPFI: 9.227, BSF: 3.102, FTF: 0.4233 }
     },
     "32009": {
         name: "SKF 32009 X",
@@ -777,10 +1275,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 75,
         width: 20,
+        pitchDiameter: 60,
         ballCount: 17,
-        ballDiameter: 9.0,
+        ballDiameter: 9,
         contactAngle: 13,
-        frequencies: { BPFO: 6.48, BPFI: 10.52, BSF: 3.58, FTF: 0.381 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 7.258, BPFI: 9.742, BSF: 3.262, FTF: 0.4269 }
     },
     "32010": {
         name: "SKF 32010 X",
@@ -788,26 +1289,29 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 80,
         width: 20,
+        pitchDiameter: 65,
         ballCount: 17,
-        ballDiameter: 9.0,
+        ballDiameter: 9,
         contactAngle: 13,
-        frequencies: { BPFO: 6.48, BPFI: 10.52, BSF: 3.58, FTF: 0.381 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 7.353, BPFI: 9.647, BSF: 3.545, FTF: 0.4325 }
     },
 
-    // ========================================
-    // RODAMIENTOS DE RODILLOS ESFÉRICOS (22200 SERIES)
-    // Para cargas muy altas y desalineación
-    // ========================================
+    // SERIE 22200 RODILLOS ESFÉRICOS
     "22205": {
         name: "SKF 22205 E",
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 25,
         outerDiameter: 52,
         width: 18,
+        pitchDiameter: 38.5,
         ballCount: 14,
-        ballDiameter: 8.0,
+        ballDiameter: 8,
         contactAngle: 15,
-        frequencies: { BPFO: 5.40, BPFI: 8.60, BSF: 3.13, FTF: 0.386 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 5.595, BPFI: 8.405, BSF: 2.309, FTF: 0.3996 }
     },
     "22206": {
         name: "SKF 22206 E",
@@ -815,10 +1319,13 @@ window.bearingDatabase = {
         innerDiameter: 30,
         outerDiameter: 62,
         width: 20,
+        pitchDiameter: 46,
         ballCount: 15,
         ballDiameter: 9.5,
         contactAngle: 15,
-        frequencies: { BPFO: 5.76, BPFI: 9.24, BSF: 3.28, FTF: 0.384 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 6.004, BPFI: 8.996, BSF: 2.325, FTF: 0.4003 }
     },
     "22207": {
         name: "SKF 22207 E",
@@ -826,10 +1333,13 @@ window.bearingDatabase = {
         innerDiameter: 35,
         outerDiameter: 72,
         width: 23,
+        pitchDiameter: 53.5,
         ballCount: 16,
-        ballDiameter: 11.0,
+        ballDiameter: 11,
         contactAngle: 15,
-        frequencies: { BPFO: 6.12, BPFI: 9.88, BSF: 3.43, FTF: 0.382 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 6.411, BPFI: 9.589, BSF: 2.336, FTF: 0.4007 }
     },
     "22208": {
         name: "SKF 22208 E",
@@ -837,10 +1347,13 @@ window.bearingDatabase = {
         innerDiameter: 40,
         outerDiameter: 80,
         width: 23,
+        pitchDiameter: 60,
         ballCount: 17,
         ballDiameter: 11.5,
         contactAngle: 15,
-        frequencies: { BPFO: 6.48, BPFI: 10.52, BSF: 3.58, FTF: 0.381 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 6.926, BPFI: 10.074, BSF: 2.519, FTF: 0.4074 }
     },
     "22209": {
         name: "SKF 22209 E",
@@ -848,10 +1361,13 @@ window.bearingDatabase = {
         innerDiameter: 45,
         outerDiameter: 85,
         width: 23,
+        pitchDiameter: 65,
         ballCount: 17,
         ballDiameter: 11.5,
         contactAngle: 15,
-        frequencies: { BPFO: 6.48, BPFI: 10.52, BSF: 3.58, FTF: 0.381 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 7.047, BPFI: 9.953, BSF: 2.744, FTF: 0.4146 }
     },
     "22210": {
         name: "SKF 22210 E",
@@ -859,20 +1375,14 @@ window.bearingDatabase = {
         innerDiameter: 50,
         outerDiameter: 90,
         width: 23,
+        pitchDiameter: 70,
         ballCount: 18,
         ballDiameter: 11.5,
         contactAngle: 15,
-        frequencies: { BPFO: 6.84, BPFI: 11.16, BSF: 3.73, FTF: 0.379 }
+        dataQuality: "approx",
+        source: "datos originales, frecuencias recalculadas",
+        frequencies: { BPFO: 7.572, BPFI: 10.428, BSF: 2.967, FTF: 0.4207 }
     }
 };
 
-console.log('✅ Base de datos de rodamientos cargada:', Object.keys(window.bearingDatabase).length, 'modelos');
-console.log('📊 Series disponibles:');
-console.log('   - Serie 6000: Ligeros (10-50mm)');
-console.log('   - Serie 6200: Uso general (10-80mm) ⭐ MÁS COMUNES');
-console.log('   - Serie 6300: Cargas medias (10-80mm)');
-console.log('   - Serie 6400: Cargas altas (17-40mm)');
-console.log('   - Serie 7200: Contacto angular (25-50mm)');
-console.log('   - Serie NU: Rodillos cilíndricos (25-50mm)');
-console.log('   - Serie 32000: Rodillos cónicos (25-50mm)');
-console.log('   - Serie 22200: Rodillos esféricos (25-50mm)');
+console.log('Base de datos de rodamientos cargada:', Object.keys(window.bearingDatabase).length, 'modelos');
