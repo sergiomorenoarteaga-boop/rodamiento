@@ -97,6 +97,14 @@
       </label>
     </section>
 
+    <section class="card" id="machineCard">
+      <h3>Máquina (varios rodamientos)</h3>
+      <label>Nombre<input id="mName" type="text" value="Mi máquina"></label>
+      <div id="mList"></div>
+      <button id="mAdd" class="btn ghost full small">＋ Añadir rodamiento</button>
+      <div class="muted small" style="margin-top:6px">«Relación» = velocidad de ese eje respecto al eje de referencia (1 si giran igual; 0.5 si gira a la mitad, 3.2 si va por reductora o correa).</div>
+    </section>
+
     <section class="card" id="demoCard" style="display:none">
       <h3>Simulador</h3>
       <label>Fallo simulado
@@ -143,18 +151,37 @@
       <div id="faultTable" class="ftable"></div>
     </section>
 
+    <section class="card" id="recCard">
+      <div class="ch"><h3>Grabación e informe</h3><span class="muted small">Graba un rato y analiza todo lo grabado</span></div>
+      <div class="rec-grid">
+        <label>Punto de medida<select id="recPoint"></select></label>
+        <label>Duración<select id="recDur"><option value="15">15 s</option><option value="30" selected>30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></label>
+        <label>RPM del eje<input id="recRpm" type="number" min="30" max="30000" placeholder="automático"></label>
+        <button id="btnRec" class="btn primary">● Grabar</button>
+      </div>
+      <div class="meter" id="recBarWrap" style="display:none"><div id="recBar" style="width:0;background:var(--acc);height:100%"></div></div>
+      <div id="recMsg" class="muted small" style="margin-top:6px">Acerca el micrófono al rodamiento elegido y pulsa Grabar. Repite en cada punto de la máquina.</div>
+      <div id="recList" class="rlist"></div>
+      <div class="rec-actions">
+        <button id="btnReport" class="btn">📄 Ver informe</button>
+        <button id="btnReportDl" class="btn ghost">⬇ Descargar informe</button>
+        <button id="btnRecClear" class="btn ghost">🗑 Borrar grabaciones</button>
+      </div>
+    </section>
+
     <section class="card chart short">
       <div class="ch"><h3>Onda</h3></div>
       <canvas id="cWave"></canvas>
     </section>
 
-    <footer class="muted small foot">v2.0.0 · Todo se procesa en tu dispositivo, el audio no se envía a ningún sitio.</footer>
+    <footer class="muted small foot">v2.1.0 · Todo se procesa en tu dispositivo, el audio no se envía a ningún sitio.</footer>
   </main>
 </div>
 
 <script src="rodamientos.js"></script>
 <script src="dsp.js"></script>
 <script src="app.js"></script>
+<script src="machine.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/[?&]nosw/.test(location.search)) {
   navigator.serviceWorker.register('sw.js').catch(()=>{});

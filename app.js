@@ -35,6 +35,7 @@
     hoverX: null, specFrame: 0
   };
   const ringPush = a => {
+    if (S.rec && S.rec.active) S.rec.onData(Float32Array.from(a));
     for (let i = 0; i < a.length; i++) { S.ring[S.w] = a[i]; S.w = (S.w + 1) % RING; }
     S.filled = Math.min(RING, S.filled + a.length);
   };
@@ -76,7 +77,7 @@
     const v = $('bearingSelect').value; store.set('bearing', v);
     $('customBox').classList.toggle('hidden', v !== 'custom');
     const b = DB[v];
-    $('bearingInfo').textContent = b ? `${b.type} · ${b.innerDiameter}×${b.outerDiameter}×${b.width} mm · ${b.ballCount} elementos. Frecuencias aproximadas: confirma con la ficha del fabricante.` : 'Introduce los múltiplos de la ficha del fabricante.';
+    $('bearingInfo').textContent = b ? `${b.type} · ${b.innerDiameter}×${b.outerDiameter}×${b.width} mm · ${b.ballCount} elementos de ${b.ballDiameter} mm. ` + (b.dataQuality === 'ref' ? '✔ Geometría de tabla de referencia.' : '⚠ Geometría estimada: confirma con la ficha del fabricante o usa «Personalizado».') : 'Introduce los múltiplos de la ficha del fabricante.';
     S.snr = { BPFO: -99, BPFI: -99, BSF: -99, FTF: -99 };
     buildLegend();
   }
@@ -607,4 +608,5 @@
   setInterval(updateUi, 200);
   requestAnimationFrame(frame);
   window.__rod = { S, DSP, startDemo, stopAll, currentRpm, verdict, orders };
+  window.RodApp = { S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, currentRpm, rpmMode };
 })();
