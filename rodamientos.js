@@ -10,7 +10,8 @@ window.bearingDatabase = {
 
     // SERIE 6 (miniatura y 6000-6010)
     "608": {
-        name: "SKF 608",
+        name: "608",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 8,
         outerDiameter: 22,
@@ -24,7 +25,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.520, BPFI: 4.480, BSF: 1.646, FTF: 0.3600 }
     },
     "609": {
-        name: "SKF 609",
+        name: "609",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 9,
         outerDiameter: 24,
@@ -38,7 +40,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.545, BPFI: 4.455, BSF: 1.697, FTF: 0.3636 }
     },
     "625": {
-        name: "SKF 625",
+        name: "625",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 5,
         outerDiameter: 16,
@@ -52,7 +55,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.057, BPFI: 3.943, BSF: 1.434, FTF: 0.3429 }
     },
     "626": {
-        name: "SKF 626",
+        name: "626",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 6,
         outerDiameter: 19,
@@ -66,7 +70,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.064, BPFI: 3.936, BSF: 1.447, FTF: 0.3440 }
     },
     "627": {
-        name: "SKF 627",
+        name: "627",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 7,
         outerDiameter: 22,
@@ -80,7 +85,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.069, BPFI: 3.931, BSF: 1.456, FTF: 0.3448 }
     },
     "629": {
-        name: "SKF 629",
+        name: "629",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 9,
         outerDiameter: 26,
@@ -94,7 +100,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.126, BPFI: 3.874, BSF: 1.570, FTF: 0.3543 }
     },
     "6000": {
-        name: "SKF 6000",
+        name: "6000",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 26,
@@ -108,7 +115,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.207, BPFI: 3.793, BSF: 1.759, FTF: 0.3678 }
     },
     "6001": {
-        name: "SKF 6001",
+        name: "6001",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 12,
         outerDiameter: 28,
@@ -122,7 +130,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.226, BPFI: 3.774, BSF: 1.809, FTF: 0.3710 }
     },
     "6002": {
-        name: "SKF 6002",
+        name: "6002",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 15,
         outerDiameter: 32,
@@ -136,7 +145,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.240, BPFI: 3.760, BSF: 1.848, FTF: 0.3734 }
     },
     "6003": {
-        name: "SKF 6003",
+        name: "6003",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 17,
         outerDiameter: 35,
@@ -150,7 +160,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.699, BPFI: 4.301, BSF: 2.070, FTF: 0.3856 }
     },
     "6004": {
-        name: "SKF 6004",
+        name: "6004",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 20,
         outerDiameter: 42,
@@ -164,7 +175,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.694, BPFI: 4.306, BSF: 2.056, FTF: 0.3848 }
     },
     "6005": {
-        name: "SKF 6005",
+        name: "6005",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 25,
         outerDiameter: 47,
@@ -178,7 +190,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.728, BPFI: 4.272, BSF: 2.157, FTF: 0.3897 }
     },
     "6006": {
-        name: "SKF 6006",
+        name: "6006",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 30,
         outerDiameter: 55,
@@ -192,7 +205,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.253, BPFI: 4.747, BSF: 2.583, FTF: 0.4066 }
     },
     "6007": {
-        name: "SKF 6007",
+        name: "6007",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 35,
         outerDiameter: 62,
@@ -206,7 +220,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.215, BPFI: 4.785, BSF: 2.449, FTF: 0.4019 }
     },
     "6008": {
-        name: "SKF 6008",
+        name: "6008",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 40,
         outerDiameter: 68,
@@ -220,7 +235,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.236, BPFI: 4.764, BSF: 2.521, FTF: 0.4044 }
     },
     "6009": {
-        name: "SKF 6009",
+        name: "6009",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 45,
         outerDiameter: 75,
@@ -234,7 +250,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.726, BPFI: 5.274, BSF: 2.821, FTF: 0.4140 }
     },
     "6010": {
-        name: "SKF 6010",
+        name: "6010",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
         type: "Rodamiento de bolas",
         innerDiameter: 50,
         outerDiameter: 80,
@@ -250,7 +267,8 @@ window.bearingDatabase = {
 
     // SERIE 6200
     "6200": {
-        name: "SKF 6200",
+        name: "6200",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 30,
@@ -264,7 +282,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.048, BPFI: 4.952, BSF: 1.982, FTF: 0.3810 }
     },
     "6201": {
-        name: "SKF 6201",
+        name: "6201",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 12,
         outerDiameter: 32,
@@ -278,7 +297,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.553, BPFI: 4.447, BSF: 1.714, FTF: 0.3648 }
     },
     "6202": {
-        name: "SKF 6202",
+        name: "6202",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 15,
         outerDiameter: 35,
@@ -292,7 +312,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.048, BPFI: 4.952, BSF: 1.982, FTF: 0.3810 }
     },
     "6203": {
-        name: "SKF 6203",
+        name: "6203",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 17,
         outerDiameter: 40,
@@ -306,7 +327,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.053, BPFI: 4.947, BSF: 1.993, FTF: 0.3816 }
     },
     "6204": {
-        name: "SKF 6204",
+        name: "6204",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 20,
         outerDiameter: 47,
@@ -320,7 +342,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.052, BPFI: 4.948, BSF: 1.991, FTF: 0.3815 }
     },
     "6205": {
-        name: "SKF 6205",
+        name: "6205",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 25,
         outerDiameter: 52,
@@ -334,7 +357,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.572, BPFI: 5.428, BSF: 2.321, FTF: 0.3969 }
     },
     "6206": {
-        name: "SKF 6206",
+        name: "6206",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 30,
         outerDiameter: 62,
@@ -348,7 +372,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.568, BPFI: 5.432, BSF: 2.310, FTF: 0.3964 }
     },
     "6207": {
-        name: "SKF 6207",
+        name: "6207",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 35,
         outerDiameter: 72,
@@ -362,7 +387,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.566, BPFI: 5.434, BSF: 2.304, FTF: 0.3962 }
     },
     "6208": {
-        name: "SKF 6208",
+        name: "6208",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 40,
         outerDiameter: 80,
@@ -376,7 +402,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.607, BPFI: 5.393, BSF: 2.420, FTF: 0.4007 }
     },
     "6209": {
-        name: "SKF 6209",
+        name: "6209",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 45,
         outerDiameter: 85,
@@ -390,7 +417,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.084, BPFI: 5.916, BSF: 2.637, FTF: 0.4084 }
     },
     "6210": {
-        name: "SKF 6210",
+        name: "6210",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 50,
         outerDiameter: 90,
@@ -404,7 +432,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.093, BPFI: 5.907, BSF: 2.665, FTF: 0.4093 }
     },
     "6211": {
-        name: "SKF 6211",
+        name: "6211",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 55,
         outerDiameter: 100,
@@ -418,7 +447,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.078, BPFI: 5.922, BSF: 2.619, FTF: 0.4078 }
     },
     "6212": {
-        name: "SKF 6212",
+        name: "6212",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 60,
         outerDiameter: 110,
@@ -432,7 +462,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.066, BPFI: 5.934, BSF: 2.583, FTF: 0.4066 }
     },
     "6213": {
-        name: "SKF 6213",
+        name: "6213",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 65,
         outerDiameter: 120,
@@ -446,7 +477,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.556, BPFI: 6.444, BSF: 2.827, FTF: 0.4142 }
     },
     "6214": {
-        name: "SKF 6214",
+        name: "6214",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 70,
         outerDiameter: 125,
@@ -460,7 +492,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.515, BPFI: 6.485, BSF: 2.703, FTF: 0.4105 }
     },
     "6215": {
-        name: "SKF 6215",
+        name: "6215",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 75,
         outerDiameter: 130,
@@ -474,7 +507,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.563, BPFI: 6.437, BSF: 2.850, FTF: 0.4148 }
     },
     "6216": {
-        name: "SKF 6216",
+        name: "6216",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 80,
         outerDiameter: 140,
@@ -488,7 +522,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.048, BPFI: 6.952, BSF: 3.071, FTF: 0.4206 }
     },
     "6217": {
-        name: "SKF 6217",
+        name: "6217",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 85,
         outerDiameter: 150,
@@ -502,7 +537,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.587, BPFI: 6.413, BSF: 2.930, FTF: 0.4170 }
     },
     "6218": {
-        name: "SKF 6218",
+        name: "6218",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 90,
         outerDiameter: 160,
@@ -516,7 +552,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.576, BPFI: 6.424, BSF: 2.892, FTF: 0.4160 }
     },
     "6219": {
-        name: "SKF 6219",
+        name: "6219",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 95,
         outerDiameter: 170,
@@ -530,7 +567,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.566, BPFI: 6.434, BSF: 2.860, FTF: 0.4151 }
     },
     "6220": {
-        name: "SKF 6220",
+        name: "6220",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 100,
         outerDiameter: 180,
@@ -546,7 +584,8 @@ window.bearingDatabase = {
 
     // SERIE 6300
     "6300": {
-        name: "SKF 6300",
+        name: "6300",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 10,
         outerDiameter: 35,
@@ -560,7 +599,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.000, BPFI: 4.000, BSF: 1.333, FTF: 0.3333 }
     },
     "6301": {
-        name: "SKF 6301",
+        name: "6301",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 12,
         outerDiameter: 37,
@@ -574,7 +614,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.082, BPFI: 3.918, BSF: 1.480, FTF: 0.3469 }
     },
     "6302": {
-        name: "SKF 6302",
+        name: "6302",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 15,
         outerDiameter: 42,
@@ -588,7 +629,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.147, BPFI: 3.853, BSF: 1.617, FTF: 0.3579 }
     },
     "6303": {
-        name: "SKF 6303",
+        name: "6303",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 17,
         outerDiameter: 47,
@@ -602,7 +644,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.156, BPFI: 3.844, BSF: 1.637, FTF: 0.3594 }
     },
     "6304": {
-        name: "SKF 6304",
+        name: "6304",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 20,
         outerDiameter: 52,
@@ -616,7 +659,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.567, BPFI: 4.433, BSF: 1.742, FTF: 0.3667 }
     },
     "6305": {
-        name: "SKF 6305",
+        name: "6305",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 25,
         outerDiameter: 62,
@@ -630,7 +674,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.574, BPFI: 4.426, BSF: 1.757, FTF: 0.3677 }
     },
     "6306": {
-        name: "SKF 6306",
+        name: "6306",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 30,
         outerDiameter: 72,
@@ -644,7 +689,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.066, BPFI: 4.934, BSF: 2.024, FTF: 0.3832 }
     },
     "6307": {
-        name: "SKF 6307",
+        name: "6307",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 35,
         outerDiameter: 80,
@@ -658,7 +704,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.062, BPFI: 4.938, BSF: 2.014, FTF: 0.3827 }
     },
     "6308": {
-        name: "SKF 6308",
+        name: "6308",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 40,
         outerDiameter: 90,
@@ -672,7 +719,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.072, BPFI: 4.928, BSF: 2.039, FTF: 0.3840 }
     },
     "6309": {
-        name: "SKF 6309",
+        name: "6309",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 45,
         outerDiameter: 100,
@@ -686,7 +734,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.037, BPFI: 4.963, BSF: 1.956, FTF: 0.3796 }
     },
     "6310": {
-        name: "SKF 6310",
+        name: "6310",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 50,
         outerDiameter: 110,
@@ -700,7 +749,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.047, BPFI: 4.952, BSF: 1.981, FTF: 0.3809 }
     },
     "6311": {
-        name: "SKF 6311",
+        name: "6311",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 55,
         outerDiameter: 120,
@@ -714,7 +764,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.109, BPFI: 4.891, BSF: 2.132, FTF: 0.3886 }
     },
     "6312": {
-        name: "SKF 6312",
+        name: "6312",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 60,
         outerDiameter: 130,
@@ -728,7 +779,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.116, BPFI: 4.884, BSF: 2.151, FTF: 0.3895 }
     },
     "6313": {
-        name: "SKF 6313",
+        name: "6313",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 65,
         outerDiameter: 140,
@@ -742,7 +794,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.122, BPFI: 4.878, BSF: 2.168, FTF: 0.3902 }
     },
     "6314": {
-        name: "SKF 6314",
+        name: "6314",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 70,
         outerDiameter: 150,
@@ -756,7 +809,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.127, BPFI: 4.873, BSF: 2.183, FTF: 0.3909 }
     },
     "6315": {
-        name: "SKF 6315",
+        name: "6315",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 75,
         outerDiameter: 160,
@@ -770,7 +824,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.132, BPFI: 4.868, BSF: 2.195, FTF: 0.3915 }
     },
     "6316": {
-        name: "SKF 6316",
+        name: "6316",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 80,
         outerDiameter: 170,
@@ -784,7 +839,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.136, BPFI: 4.864, BSF: 2.207, FTF: 0.3920 }
     },
     "6317": {
-        name: "SKF 6317",
+        name: "6317",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 85,
         outerDiameter: 180,
@@ -798,7 +854,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.140, BPFI: 4.860, BSF: 2.217, FTF: 0.3925 }
     },
     "6318": {
-        name: "SKF 6318",
+        name: "6318",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 90,
         outerDiameter: 190,
@@ -812,7 +869,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.536, BPFI: 5.464, BSF: 2.226, FTF: 0.3929 }
     },
     "6319": {
-        name: "SKF 6319",
+        name: "6319",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 95,
         outerDiameter: 200,
@@ -826,7 +884,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.539, BPFI: 5.461, BSF: 2.234, FTF: 0.3932 }
     },
     "6320": {
-        name: "SKF 6320",
+        name: "6320",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR', 'Timken'],
         type: "Rodamiento de bolas",
         innerDiameter: 100,
         outerDiameter: 215,
@@ -842,7 +901,8 @@ window.bearingDatabase = {
 
     // SERIE 6400
     "6403": {
-        name: "SKF 6403",
+        name: "6403",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 17,
         outerDiameter: 62,
@@ -856,7 +916,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.111, BPFI: 3.889, BSF: 1.540, FTF: 0.3519 }
     },
     "6404": {
-        name: "SKF 6404",
+        name: "6404",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 20,
         outerDiameter: 72,
@@ -870,7 +931,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.118, BPFI: 3.882, BSF: 1.554, FTF: 0.3530 }
     },
     "6405": {
-        name: "SKF 6405",
+        name: "6405",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 25,
         outerDiameter: 80,
@@ -884,7 +946,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.547, BPFI: 4.453, BSF: 1.699, FTF: 0.3638 }
     },
     "6406": {
-        name: "SKF 6406",
+        name: "6406",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 30,
         outerDiameter: 90,
@@ -898,7 +961,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.590, BPFI: 4.410, BSF: 1.793, FTF: 0.3700 }
     },
     "6407": {
-        name: "SKF 6407",
+        name: "6407",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 35,
         outerDiameter: 100,
@@ -912,7 +976,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 2.624, BPFI: 4.376, BSF: 1.872, FTF: 0.3748 }
     },
     "6408": {
-        name: "SKF 6408",
+        name: "6408",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 40,
         outerDiameter: 110,
@@ -926,7 +991,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.029, BPFI: 4.971, BSF: 1.939, FTF: 0.3787 }
     },
     "6409": {
-        name: "SKF 6409",
+        name: "6409",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 45,
         outerDiameter: 120,
@@ -940,7 +1006,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.055, BPFI: 4.945, BSF: 1.997, FTF: 0.3818 }
     },
     "6410": {
-        name: "SKF 6410",
+        name: "6410",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
         type: "Rodamiento de bolas",
         innerDiameter: 50,
         outerDiameter: 130,
@@ -956,7 +1023,8 @@ window.bearingDatabase = {
 
     // SERIE 7200 CONTACTO ANGULAR
     "7205": {
-        name: "SKF 7205 BEGAP",
+        name: "7205 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 25,
         outerDiameter: 52,
@@ -970,7 +1038,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.604, BPFI: 5.396, BSF: 2.328, FTF: 0.4004 }
     },
     "7206": {
-        name: "SKF 7206 BEGAP",
+        name: "7206 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 30,
         outerDiameter: 62,
@@ -984,7 +1053,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.600, BPFI: 5.400, BSF: 2.319, FTF: 0.4000 }
     },
     "7207": {
-        name: "SKF 7207 BEGAP",
+        name: "7207 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 35,
         outerDiameter: 72,
@@ -998,7 +1068,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.597, BPFI: 5.403, BSF: 2.311, FTF: 0.3997 }
     },
     "7208": {
-        name: "SKF 7208 BEGAP",
+        name: "7208 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 40,
         outerDiameter: 80,
@@ -1012,7 +1083,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.580, BPFI: 5.420, BSF: 2.263, FTF: 0.3978 }
     },
     "7209": {
-        name: "SKF 7209 BEGAP",
+        name: "7209 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 45,
         outerDiameter: 85,
@@ -1026,7 +1098,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 3.651, BPFI: 5.349, BSF: 2.468, FTF: 0.4056 }
     },
     "7210": {
-        name: "SKF 7210 BEGAP",
+        name: "7210 BEGAP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de contacto angular",
         innerDiameter: 50,
         outerDiameter: 90,
@@ -1042,7 +1115,8 @@ window.bearingDatabase = {
 
     // SERIE NU RODILLOS CILÍNDRICOS
     "NU205": {
-        name: "SKF NU 205 ECP",
+        name: "NU 205 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 25,
         outerDiameter: 52,
@@ -1056,7 +1130,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.250, BPFI: 7.750, BSF: 2.504, FTF: 0.4038 }
     },
     "NU206": {
-        name: "SKF NU 206 ECP",
+        name: "NU 206 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 30,
         outerDiameter: 62,
@@ -1070,7 +1145,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.242, BPFI: 7.758, BSF: 2.487, FTF: 0.4032 }
     },
     "NU207": {
-        name: "SKF NU 207 ECP",
+        name: "NU 207 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 35,
         outerDiameter: 72,
@@ -1084,7 +1160,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 4.879, BPFI: 7.121, BSF: 2.582, FTF: 0.4065 }
     },
     "NU208": {
-        name: "SKF NU 208 ECP",
+        name: "NU 208 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 40,
         outerDiameter: 80,
@@ -1098,7 +1175,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.727, BPFI: 8.273, BSF: 2.659, FTF: 0.4091 }
     },
     "NU209": {
-        name: "SKF NU 209 ECP",
+        name: "NU 209 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 45,
         outerDiameter: 85,
@@ -1112,7 +1190,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.400, BPFI: 7.600, BSF: 2.870, FTF: 0.4154 }
     },
     "NU210": {
-        name: "SKF NU 210 ECP",
+        name: "NU 210 ECP",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
         type: "Rodamiento de rodillos cilíndricos",
         innerDiameter: 50,
         outerDiameter: 90,
@@ -1128,7 +1207,8 @@ window.bearingDatabase = {
 
     // SERIE 30200 RODILLOS CÓNICOS
     "30205": {
-        name: "SKF 30205",
+        name: "30205",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 25,
         outerDiameter: 52,
@@ -1142,7 +1222,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.039, BPFI: 9.961, BSF: 2.739, FTF: 0.4141 }
     },
     "30206": {
-        name: "SKF 30206",
+        name: "30206",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 30,
         outerDiameter: 62,
@@ -1156,7 +1237,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.039, BPFI: 9.961, BSF: 2.739, FTF: 0.4140 }
     },
     "30207": {
-        name: "SKF 30207",
+        name: "30207",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 35,
         outerDiameter: 72,
@@ -1170,7 +1252,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.074, BPFI: 9.926, BSF: 2.811, FTF: 0.4161 }
     },
     "30208": {
-        name: "SKF 30208",
+        name: "30208",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 40,
         outerDiameter: 80,
@@ -1184,7 +1267,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.050, BPFI: 9.950, BSF: 2.761, FTF: 0.4147 }
     },
     "30209": {
-        name: "SKF 30209",
+        name: "30209",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 45,
         outerDiameter: 85,
@@ -1198,7 +1282,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 8.082, BPFI: 10.918, BSF: 3.178, FTF: 0.4254 }
     },
     "30210": {
-        name: "SKF 30210",
+        name: "30210",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 50,
         outerDiameter: 90,
@@ -1214,7 +1299,8 @@ window.bearingDatabase = {
 
     // SERIE 32000 RODILLOS CÓNICOS
     "32005": {
-        name: "SKF 32005 X",
+        name: "32005 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 25,
         outerDiameter: 47,
@@ -1228,7 +1314,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.356, BPFI: 7.644, BSF: 2.684, FTF: 0.4120 }
     },
     "32006": {
-        name: "SKF 32006 X",
+        name: "32006 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 30,
         outerDiameter: 55,
@@ -1242,7 +1329,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.796, BPFI: 8.204, BSF: 2.750, FTF: 0.4140 }
     },
     "32007": {
-        name: "SKF 32007 X",
+        name: "32007 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 35,
         outerDiameter: 62,
@@ -1256,7 +1344,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 6.295, BPFI: 8.705, BSF: 2.953, FTF: 0.4196 }
     },
     "32008": {
-        name: "SKF 32008 X",
+        name: "32008 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 40,
         outerDiameter: 68,
@@ -1270,7 +1359,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 6.773, BPFI: 9.227, BSF: 3.102, FTF: 0.4233 }
     },
     "32009": {
-        name: "SKF 32009 X",
+        name: "32009 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 45,
         outerDiameter: 75,
@@ -1284,7 +1374,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.258, BPFI: 9.742, BSF: 3.262, FTF: 0.4269 }
     },
     "32010": {
-        name: "SKF 32010 X",
+        name: "32010 X",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
         type: "Rodamiento de rodillos cónicos",
         innerDiameter: 50,
         outerDiameter: 80,
@@ -1300,7 +1391,8 @@ window.bearingDatabase = {
 
     // SERIE 22200 RODILLOS ESFÉRICOS
     "22205": {
-        name: "SKF 22205 E",
+        name: "22205 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 25,
         outerDiameter: 52,
@@ -1314,7 +1406,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 5.595, BPFI: 8.405, BSF: 2.309, FTF: 0.3996 }
     },
     "22206": {
-        name: "SKF 22206 E",
+        name: "22206 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 30,
         outerDiameter: 62,
@@ -1328,7 +1421,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 6.004, BPFI: 8.996, BSF: 2.325, FTF: 0.4003 }
     },
     "22207": {
-        name: "SKF 22207 E",
+        name: "22207 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 35,
         outerDiameter: 72,
@@ -1342,7 +1436,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 6.411, BPFI: 9.589, BSF: 2.336, FTF: 0.4007 }
     },
     "22208": {
-        name: "SKF 22208 E",
+        name: "22208 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 40,
         outerDiameter: 80,
@@ -1356,7 +1451,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 6.926, BPFI: 10.074, BSF: 2.519, FTF: 0.4074 }
     },
     "22209": {
-        name: "SKF 22209 E",
+        name: "22209 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 45,
         outerDiameter: 85,
@@ -1370,7 +1466,8 @@ window.bearingDatabase = {
         frequencies: { BPFO: 7.047, BPFI: 9.953, BSF: 2.744, FTF: 0.4146 }
     },
     "22210": {
-        name: "SKF 22210 E",
+        name: "22210 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
         type: "Rodamiento de rodillos esféricos",
         innerDiameter: 50,
         outerDiameter: 90,
@@ -1382,7 +1479,1928 @@ window.bearingDatabase = {
         dataQuality: "approx",
         source: "datos originales, frecuencias recalculadas",
         frequencies: { BPFO: 7.572, BPFI: 10.428, BSF: 2.967, FTF: 0.4207 }
+    },
+
+    "7300": {
+        name: "7300 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 10,
+        outerDiameter: 35,
+        width: 11,
+        pitchDiameter: 22.5,
+        ballCount: 8,
+        ballDiameter: 6.0,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.183, BPFI: 4.817, BSF: 1.797, FTF: 0.3979 }
+    },
+
+    "7301": {
+        name: "7301 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 12,
+        outerDiameter: 37,
+        width: 12,
+        pitchDiameter: 24.5,
+        ballCount: 8,
+        ballDiameter: 6.0,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.25, BPFI: 4.75, BSF: 1.97, FTF: 0.4062 }
+    },
+
+    "7302": {
+        name: "7302 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 15,
+        outerDiameter: 42,
+        width: 13,
+        pitchDiameter: 28.5,
+        ballCount: 8,
+        ballDiameter: 7.0,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.247, BPFI: 4.753, BSF: 1.964, FTF: 0.4059 }
+    },
+
+    "7303": {
+        name: "7303 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 17,
+        outerDiameter: 47,
+        width: 14,
+        pitchDiameter: 32.0,
+        ballCount: 9,
+        ballDiameter: 7.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.692, BPFI: 5.308, BSF: 2.065, FTF: 0.4102 }
+    },
+
+    "7304": {
+        name: "7304 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 20,
+        outerDiameter: 52,
+        width: 15,
+        pitchDiameter: 36.0,
+        ballCount: 9,
+        ballDiameter: 8.0,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.734, BPFI: 5.266, BSF: 2.185, FTF: 0.4149 }
+    },
+
+    "7305": {
+        name: "7305 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 25,
+        outerDiameter: 62,
+        width: 17,
+        pitchDiameter: 43.5,
+        ballCount: 10,
+        ballDiameter: 9.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.164, BPFI: 5.836, BSF: 2.225, FTF: 0.4164 }
+    },
+
+    "7306": {
+        name: "7306 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 30,
+        outerDiameter: 72,
+        width: 19,
+        pitchDiameter: 51.0,
+        ballCount: 11,
+        ballDiameter: 10.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.633, BPFI: 6.367, BSF: 2.368, FTF: 0.4211 }
+    },
+
+    "7307": {
+        name: "7307 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 35,
+        outerDiameter: 80,
+        width: 21,
+        pitchDiameter: 57.5,
+        ballCount: 11,
+        ballDiameter: 11.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.657, BPFI: 6.343, BSF: 2.441, FTF: 0.4234 }
+    },
+
+    "7308": {
+        name: "7308 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 40,
+        outerDiameter: 90,
+        width: 23,
+        pitchDiameter: 65.0,
+        ballCount: 12,
+        ballDiameter: 12.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.116, BPFI: 6.884, BSF: 2.544, FTF: 0.4263 }
+    },
+
+    "7309": {
+        name: "7309 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 45,
+        outerDiameter: 100,
+        width: 25,
+        pitchDiameter: 72.5,
+        ballCount: 13,
+        ballDiameter: 13.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.573, BPFI: 7.427, BSF: 2.631, FTF: 0.4287 }
+    },
+
+    "7310": {
+        name: "7310 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 50,
+        outerDiameter: 110,
+        width: 27,
+        pitchDiameter: 80.0,
+        ballCount: 13,
+        ballDiameter: 14.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.598, BPFI: 7.402, BSF: 2.705, FTF: 0.4306 }
+    },
+
+    "7311": {
+        name: "7311 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 55,
+        outerDiameter: 120,
+        width: 29,
+        pitchDiameter: 87.5,
+        ballCount: 14,
+        ballDiameter: 15.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.05, BPFI: 7.95, BSF: 2.771, FTF: 0.4322 }
+    },
+
+    "7312": {
+        name: "7312 B",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de contacto angular",
+        innerDiameter: 60,
+        outerDiameter: 130,
+        width: 31,
+        pitchDiameter: 95.0,
+        ballCount: 14,
+        ballDiameter: 16.5,
+        contactAngle: 40,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.069, BPFI: 7.931, BSF: 2.828, FTF: 0.4335 }
+    },
+
+    "NU300": {
+        name: "NU300 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 10,
+        outerDiameter: 35,
+        width: 11,
+        pitchDiameter: 22.5,
+        ballCount: 9,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.6, BPFI: 5.4, BSF: 2.4, FTF: 0.4 }
+    },
+
+    "NU301": {
+        name: "NU301 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 12,
+        outerDiameter: 37,
+        width: 12,
+        pitchDiameter: 24.5,
+        ballCount: 9,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.673, BPFI: 5.327, BSF: 2.63, FTF: 0.4082 }
+    },
+
+    "NU302": {
+        name: "NU302 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 15,
+        outerDiameter: 42,
+        width: 13,
+        pitchDiameter: 28.5,
+        ballCount: 10,
+        ballDiameter: 5.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.123, BPFI: 5.877, BSF: 2.762, FTF: 0.4123 }
+    },
+
+    "NU303": {
+        name: "NU303 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 17,
+        outerDiameter: 47,
+        width: 14,
+        pitchDiameter: 32.0,
+        ballCount: 10,
+        ballDiameter: 6.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.062, BPFI: 5.938, BSF: 2.573, FTF: 0.4062 }
+    },
+
+    "NU304": {
+        name: "NU304 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 20,
+        outerDiameter: 52,
+        width: 15,
+        pitchDiameter: 36.0,
+        ballCount: 11,
+        ballDiameter: 6.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.507, BPFI: 6.493, BSF: 2.679, FTF: 0.4097 }
+    },
+
+    "NU305": {
+        name: "NU305 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 25,
+        outerDiameter: 62,
+        width: 17,
+        pitchDiameter: 43.5,
+        ballCount: 12,
+        ballDiameter: 7.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.966, BPFI: 7.034, BSF: 2.814, FTF: 0.4138 }
+    },
+
+    "NU306": {
+        name: "NU306 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 30,
+        outerDiameter: 72,
+        width: 19,
+        pitchDiameter: 51.0,
+        ballCount: 13,
+        ballDiameter: 8.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.417, BPFI: 7.583, BSF: 2.917, FTF: 0.4167 }
+    },
+
+    "NU307": {
+        name: "NU307 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 35,
+        outerDiameter: 80,
+        width: 21,
+        pitchDiameter: 57.5,
+        ballCount: 13,
+        ballDiameter: 9.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.426, BPFI: 7.574, BSF: 2.944, FTF: 0.4174 }
+    },
+
+    "NU308": {
+        name: "NU308 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 40,
+        outerDiameter: 90,
+        width: 23,
+        pitchDiameter: 65.0,
+        ballCount: 14,
+        ballDiameter: 10.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.923, BPFI: 8.077, BSF: 3.173, FTF: 0.4231 }
+    },
+
+    "NU309": {
+        name: "NU309 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 45,
+        outerDiameter: 100,
+        width: 25,
+        pitchDiameter: 72.5,
+        ballCount: 15,
+        ballDiameter: 11.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.362, BPFI: 8.638, BSF: 3.22, FTF: 0.4241 }
+    },
+
+    "NU310": {
+        name: "NU310 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 50,
+        outerDiameter: 110,
+        width: 27,
+        pitchDiameter: 80.0,
+        ballCount: 15,
+        ballDiameter: 12.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.375, BPFI: 8.625, BSF: 3.258, FTF: 0.425 }
+    },
+
+    "NU311": {
+        name: "NU311 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 55,
+        outerDiameter: 120,
+        width: 29,
+        pitchDiameter: 87.5,
+        ballCount: 16,
+        ballDiameter: 13.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.811, BPFI: 9.189, BSF: 3.291, FTF: 0.4257 }
+    },
+
+    "NU312": {
+        name: "NU312 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 60,
+        outerDiameter: 130,
+        width: 31,
+        pitchDiameter: 95.0,
+        ballCount: 16,
+        ballDiameter: 14.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.821, BPFI: 9.179, BSF: 3.319, FTF: 0.4263 }
+    },
+
+    "NU314": {
+        name: "NU314 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 70,
+        outerDiameter: 150,
+        width: 35,
+        pitchDiameter: 110.0,
+        ballCount: 17,
+        ballDiameter: 16.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.264, BPFI: 9.736, BSF: 3.365, FTF: 0.4273 }
+    },
+
+    "NU316": {
+        name: "NU316 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 80,
+        outerDiameter: 170,
+        width: 39,
+        pitchDiameter: 125.0,
+        ballCount: 18,
+        ballDiameter: 18.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.704, BPFI: 10.296, BSF: 3.4, FTF: 0.428 }
+    },
+
+    "NU318": {
+        name: "NU318 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 90,
+        outerDiameter: 190,
+        width: 43,
+        pitchDiameter: 140.0,
+        ballCount: 18,
+        ballDiameter: 20.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.714, BPFI: 10.286, BSF: 3.429, FTF: 0.4286 }
+    },
+
+    "NU320": {
+        name: "NU320 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'INA'],
+        type: "Rodamiento de rodillos cilíndricos",
+        innerDiameter: 100,
+        outerDiameter: 215,
+        width: 47,
+        pitchDiameter: 157.5,
+        ballCount: 19,
+        ballDiameter: 22.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.173, BPFI: 10.827, BSF: 3.51, FTF: 0.4302 }
+    },
+
+    "32205": {
+        name: "32205",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 25,
+        outerDiameter: 52,
+        width: 19.25,
+        pitchDiameter: 38.5,
+        ballCount: 15,
+        ballDiameter: 7.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.171, BPFI: 8.829, BSF: 2.664, FTF: 0.4114 }
+    },
+
+    "32206": {
+        name: "32206",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 30,
+        outerDiameter: 62,
+        width: 21.25,
+        pitchDiameter: 46.0,
+        ballCount: 16,
+        ballDiameter: 8.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.644, BPFI: 9.356, BSF: 2.792, FTF: 0.4153 }
+    },
+
+    "32207": {
+        name: "32207",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 35,
+        outerDiameter: 72,
+        width: 24.25,
+        pitchDiameter: 53.5,
+        ballCount: 17,
+        ballDiameter: 9.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.107, BPFI: 9.893, BSF: 2.892, FTF: 0.418 }
+    },
+
+    "32208": {
+        name: "32208",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 40,
+        outerDiameter: 80,
+        width: 24.75,
+        pitchDiameter: 60.0,
+        ballCount: 17,
+        ballDiameter: 9.5,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.189, BPFI: 9.811, BSF: 3.083, FTF: 0.4229 }
+    },
+
+    "32209": {
+        name: "32209",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 45,
+        outerDiameter: 85,
+        width: 24.75,
+        pitchDiameter: 65.0,
+        ballCount: 17,
+        ballDiameter: 10.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.226, BPFI: 9.774, BSF: 3.177, FTF: 0.425 }
+    },
+
+    "32210": {
+        name: "32210",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 50,
+        outerDiameter: 90,
+        width: 24.75,
+        pitchDiameter: 70.0,
+        ballCount: 18,
+        ballDiameter: 10.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.747, BPFI: 10.253, BSF: 3.432, FTF: 0.4304 }
+    },
+
+    "32211": {
+        name: "32211",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 55,
+        outerDiameter: 100,
+        width: 26.75,
+        pitchDiameter: 77.5,
+        ballCount: 19,
+        ballDiameter: 11.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.186, BPFI: 10.814, BSF: 3.455, FTF: 0.4309 }
+    },
+
+    "32212": {
+        name: "32212",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 60,
+        outerDiameter: 110,
+        width: 29.75,
+        pitchDiameter: 85.0,
+        ballCount: 19,
+        ballDiameter: 12.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.193, BPFI: 10.807, BSF: 3.475, FTF: 0.4312 }
+    },
+
+    "32213": {
+        name: "32213",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 65,
+        outerDiameter: 120,
+        width: 32.75,
+        pitchDiameter: 92.5,
+        ballCount: 20,
+        ballDiameter: 12.5,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.683, BPFI: 11.317, BSF: 3.636, FTF: 0.4342 }
+    },
+
+    "32214": {
+        name: "32214",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 70,
+        outerDiameter: 125,
+        width: 33.25,
+        pitchDiameter: 97.5,
+        ballCount: 20,
+        ballDiameter: 13.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.701, BPFI: 11.299, BSF: 3.687, FTF: 0.435 }
+    },
+
+    "32215": {
+        name: "32215",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 75,
+        outerDiameter: 130,
+        width: 33.25,
+        pitchDiameter: 102.5,
+        ballCount: 20,
+        ballDiameter: 13.5,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.717, BPFI: 11.283, BSF: 3.734, FTF: 0.4358 }
+    },
+
+    "32216": {
+        name: "32216",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 80,
+        outerDiameter: 140,
+        width: 35.25,
+        pitchDiameter: 110.0,
+        ballCount: 21,
+        ballDiameter: 14.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.198, BPFI: 11.802, BSF: 3.868, FTF: 0.438 }
+    },
+
+    "32217": {
+        name: "32217",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 85,
+        outerDiameter: 150,
+        width: 38.5,
+        pitchDiameter: 117.5,
+        ballCount: 22,
+        ballDiameter: 14.5,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.677, BPFI: 12.323, BSF: 3.993, FTF: 0.4399 }
+    },
+
+    "32218": {
+        name: "32218",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 90,
+        outerDiameter: 160,
+        width: 42.5,
+        pitchDiameter: 125.0,
+        ballCount: 22,
+        ballDiameter: 15.5,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.671, BPFI: 12.329, BSF: 3.973, FTF: 0.4396 }
+    },
+
+    "32219": {
+        name: "32219",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 95,
+        outerDiameter: 170,
+        width: 45.5,
+        pitchDiameter: 132.5,
+        ballCount: 23,
+        ballDiameter: 16.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 10.147, BPFI: 12.853, BSF: 4.083, FTF: 0.4412 }
+    },
+
+    "32220": {
+        name: "32220",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Timken', 'Koyo'],
+        type: "Rodamiento de rodillos cónicos",
+        innerDiameter: 100,
+        outerDiameter: 180,
+        width: 49.0,
+        pitchDiameter: 140.0,
+        ballCount: 23,
+        ballDiameter: 17.0,
+        contactAngle: 13,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 10.139, BPFI: 12.861, BSF: 4.06, FTF: 0.4408 }
+    },
+
+    "22305": {
+        name: "22305 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 25,
+        outerDiameter: 62,
+        width: 24,
+        pitchDiameter: 43.5,
+        ballCount: 14,
+        ballDiameter: 9.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.523, BPFI: 8.477, BSF: 2.188, FTF: 0.3945 }
+    },
+
+    "22306": {
+        name: "22306 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 30,
+        outerDiameter: 72,
+        width: 27,
+        pitchDiameter: 51.0,
+        ballCount: 14,
+        ballDiameter: 11.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.542, BPFI: 8.458, BSF: 2.218, FTF: 0.3958 }
+    },
+
+    "22307": {
+        name: "22307 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 35,
+        outerDiameter: 80,
+        width: 31,
+        pitchDiameter: 57.5,
+        ballCount: 16,
+        ballDiameter: 11.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.455, BPFI: 9.545, BSF: 2.407, FTF: 0.4034 }
+    },
+
+    "22308": {
+        name: "22308 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 40,
+        outerDiameter: 90,
+        width: 33,
+        pitchDiameter: 65.0,
+        ballCount: 16,
+        ballDiameter: 13.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.455, BPFI: 9.545, BSF: 2.407, FTF: 0.4034 }
+    },
+
+    "22309": {
+        name: "22309 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 45,
+        outerDiameter: 100,
+        width: 36,
+        pitchDiameter: 72.5,
+        ballCount: 18,
+        ballDiameter: 14.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.321, BPFI: 10.679, BSF: 2.499, FTF: 0.4067 }
+    },
+
+    "22310": {
+        name: "22310 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 50,
+        outerDiameter: 110,
+        width: 40,
+        pitchDiameter: 80.0,
+        ballCount: 18,
+        ballDiameter: 15.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.316, BPFI: 10.684, BSF: 2.49, FTF: 0.4064 }
+    },
+
+    "22311": {
+        name: "22311 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 55,
+        outerDiameter: 120,
+        width: 43,
+        pitchDiameter: 87.5,
+        ballCount: 18,
+        ballDiameter: 17.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.311, BPFI: 10.689, BSF: 2.483, FTF: 0.4062 }
+    },
+
+    "22312": {
+        name: "22312 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 60,
+        outerDiameter: 130,
+        width: 46,
+        pitchDiameter: 95.0,
+        ballCount: 20,
+        ballDiameter: 18.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.17, BPFI: 11.83, BSF: 2.55, FTF: 0.4085 }
+    },
+
+    "22313": {
+        name: "22313 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 65,
+        outerDiameter: 140,
+        width: 48,
+        pitchDiameter: 102.5,
+        ballCount: 20,
+        ballDiameter: 19.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.162, BPFI: 11.838, BSF: 2.539, FTF: 0.4081 }
+    },
+
+    "22314": {
+        name: "22314 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 70,
+        outerDiameter: 150,
+        width: 51,
+        pitchDiameter: 110.0,
+        ballCount: 22,
+        ballDiameter: 20.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.02, BPFI: 12.98, BSF: 2.596, FTF: 0.41 }
+    },
+
+    "22315": {
+        name: "22315 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 75,
+        outerDiameter: 160,
+        width: 55,
+        pitchDiameter: 117.5,
+        ballCount: 22,
+        ballDiameter: 22.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.011, BPFI: 12.989, BSF: 2.583, FTF: 0.4096 }
+    },
+
+    "22316": {
+        name: "22316 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 80,
+        outerDiameter: 170,
+        width: 58,
+        pitchDiameter: 125.0,
+        ballCount: 24,
+        ballDiameter: 23.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.867, BPFI: 14.133, BSF: 2.632, FTF: 0.4111 }
+    },
+
+    "22317": {
+        name: "22317 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 85,
+        outerDiameter: 180,
+        width: 60,
+        pitchDiameter: 132.5,
+        ballCount: 24,
+        ballDiameter: 24.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.857, BPFI: 14.143, BSF: 2.618, FTF: 0.4107 }
+    },
+
+    "22318": {
+        name: "22318 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 90,
+        outerDiameter: 190,
+        width: 64,
+        pitchDiameter: 140.0,
+        ballCount: 24,
+        ballDiameter: 26.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 9.847, BPFI: 14.153, BSF: 2.606, FTF: 0.4103 }
+    },
+
+    "22319": {
+        name: "22319 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 95,
+        outerDiameter: 200,
+        width: 67,
+        pitchDiameter: 147.5,
+        ballCount: 26,
+        ballDiameter: 27.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 10.701, BPFI: 15.299, BSF: 2.646, FTF: 0.4116 }
+    },
+
+    "22320": {
+        name: "22320 E",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG'],
+        type: "Rodamiento de rodillos esféricos",
+        innerDiameter: 100,
+        outerDiameter: 215,
+        width: 73,
+        pitchDiameter: 157.5,
+        ballCount: 26,
+        ballDiameter: 29.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 10.688, BPFI: 15.312, BSF: 2.63, FTF: 0.4111 }
+    },
+
+    "1205": {
+        name: "1205",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 25,
+        outerDiameter: 52,
+        width: 15,
+        pitchDiameter: 38.5,
+        ballCount: 10,
+        ballDiameter: 7.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.059, BPFI: 5.941, BSF: 2.476, FTF: 0.4059 }
+    },
+
+    "1206": {
+        name: "1206",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 30,
+        outerDiameter: 62,
+        width: 16,
+        pitchDiameter: 46.0,
+        ballCount: 10,
+        ballDiameter: 8.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.108, BPFI: 5.892, BSF: 2.62, FTF: 0.4108 }
+    },
+
+    "1207": {
+        name: "1207",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 35,
+        outerDiameter: 72,
+        width: 17,
+        pitchDiameter: 53.5,
+        ballCount: 11,
+        ballDiameter: 9.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.557, BPFI: 6.443, BSF: 2.733, FTF: 0.4142 }
+    },
+
+    "1208": {
+        name: "1208",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 40,
+        outerDiameter: 80,
+        width: 18,
+        pitchDiameter: 60.0,
+        ballCount: 12,
+        ballDiameter: 9.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.082, BPFI: 6.918, BSF: 3.084, FTF: 0.4235 }
+    },
+
+    "1209": {
+        name: "1209",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 45,
+        outerDiameter: 85,
+        width: 19,
+        pitchDiameter: 65.0,
+        ballCount: 12,
+        ballDiameter: 10.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.108, BPFI: 6.892, BSF: 3.178, FTF: 0.4257 }
+    },
+
+    "1210": {
+        name: "1210",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 50,
+        outerDiameter: 90,
+        width: 20,
+        pitchDiameter: 70.0,
+        ballCount: 13,
+        ballDiameter: 10.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.603, BPFI: 7.397, BSF: 3.433, FTF: 0.431 }
+    },
+
+    "1211": {
+        name: "1211",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 55,
+        outerDiameter: 100,
+        width: 21,
+        pitchDiameter: 77.5,
+        ballCount: 13,
+        ballDiameter: 11.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.568, BPFI: 7.432, BSF: 3.3, FTF: 0.4283 }
+    },
+
+    "1212": {
+        name: "1212",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 60,
+        outerDiameter: 110,
+        width: 22,
+        pitchDiameter: 85.0,
+        ballCount: 14,
+        ballDiameter: 12.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.045, BPFI: 7.955, BSF: 3.476, FTF: 0.4318 }
+    },
+
+    "1213": {
+        name: "1213",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 65,
+        outerDiameter: 120,
+        width: 23,
+        pitchDiameter: 92.5,
+        ballCount: 14,
+        ballDiameter: 13.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.05, BPFI: 7.95, BSF: 3.492, FTF: 0.4321 }
+    },
+
+    "1214": {
+        name: "1214",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 70,
+        outerDiameter: 125,
+        width: 24,
+        pitchDiameter: 97.5,
+        ballCount: 14,
+        ballDiameter: 13.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.064, BPFI: 7.936, BSF: 3.547, FTF: 0.4331 }
+    },
+
+    "1215": {
+        name: "1215",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 75,
+        outerDiameter: 130,
+        width: 25,
+        pitchDiameter: 102.5,
+        ballCount: 15,
+        ballDiameter: 13.5,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.546, BPFI: 8.454, BSF: 3.735, FTF: 0.4364 }
+    },
+
+    "1216": {
+        name: "1216",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento de bolas autoalineable",
+        innerDiameter: 80,
+        outerDiameter: 140,
+        width: 26,
+        pitchDiameter: 110.0,
+        ballCount: 15,
+        ballDiameter: 15.0,
+        contactAngle: 15,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.512, BPFI: 8.488, BSF: 3.603, FTF: 0.4341 }
+    },
+
+    "51100": {
+        name: "51100",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 10,
+        outerDiameter: 24,
+        width: 9,
+        pitchDiameter: 17.0,
+        ballCount: 8,
+        ballDiameter: 3.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.0, BPFI: 4.0, BSF: 2.429, FTF: 0.5 }
+    },
+
+    "51101": {
+        name: "51101",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 12,
+        outerDiameter: 26,
+        width: 9,
+        pitchDiameter: 19.0,
+        ballCount: 8,
+        ballDiameter: 3.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.0, BPFI: 4.0, BSF: 2.714, FTF: 0.5 }
+    },
+
+    "51102": {
+        name: "51102",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 15,
+        outerDiameter: 28,
+        width: 9,
+        pitchDiameter: 21.5,
+        ballCount: 9,
+        ballDiameter: 3.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.5, BPFI: 4.5, BSF: 3.071, FTF: 0.5 }
+    },
+
+    "51103": {
+        name: "51103",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 17,
+        outerDiameter: 30,
+        width: 9,
+        pitchDiameter: 23.5,
+        ballCount: 10,
+        ballDiameter: 3.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.0, BPFI: 5.0, BSF: 3.357, FTF: 0.5 }
+    },
+
+    "51104": {
+        name: "51104",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 20,
+        outerDiameter: 35,
+        width: 10,
+        pitchDiameter: 27.5,
+        ballCount: 11,
+        ballDiameter: 4.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.5, BPFI: 5.5, BSF: 3.438, FTF: 0.5 }
+    },
+
+    "51105": {
+        name: "51105",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 25,
+        outerDiameter: 42,
+        width: 11,
+        pitchDiameter: 33.5,
+        ballCount: 11,
+        ballDiameter: 4.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 5.5, BPFI: 5.5, BSF: 3.722, FTF: 0.5 }
+    },
+
+    "51106": {
+        name: "51106",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 30,
+        outerDiameter: 47,
+        width: 11,
+        pitchDiameter: 38.5,
+        ballCount: 12,
+        ballDiameter: 4.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.0, BPFI: 6.0, BSF: 4.278, FTF: 0.5 }
+    },
+
+    "51107": {
+        name: "51107",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 35,
+        outerDiameter: 52,
+        width: 12,
+        pitchDiameter: 43.5,
+        ballCount: 12,
+        ballDiameter: 4.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 6.0, BPFI: 6.0, BSF: 4.833, FTF: 0.5 }
+    },
+
+    "51108": {
+        name: "51108",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 40,
+        outerDiameter: 60,
+        width: 13,
+        pitchDiameter: 50.0,
+        ballCount: 14,
+        ballDiameter: 5.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.0, BPFI: 7.0, BSF: 5.0, FTF: 0.5 }
+    },
+
+    "51109": {
+        name: "51109",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 45,
+        outerDiameter: 65,
+        width: 14,
+        pitchDiameter: 55.0,
+        ballCount: 14,
+        ballDiameter: 5.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.0, BPFI: 7.0, BSF: 5.5, FTF: 0.5 }
+    },
+
+    "51110": {
+        name: "51110",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 50,
+        outerDiameter: 70,
+        width: 14,
+        pitchDiameter: 60.0,
+        ballCount: 15,
+        ballDiameter: 5.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.5, BPFI: 7.5, BSF: 6.0, FTF: 0.5 }
+    },
+
+    "51111": {
+        name: "51111",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 55,
+        outerDiameter: 78,
+        width: 16,
+        pitchDiameter: 66.5,
+        ballCount: 15,
+        ballDiameter: 6.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 7.5, BPFI: 7.5, BSF: 5.542, FTF: 0.5 }
+    },
+
+    "51112": {
+        name: "51112",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 60,
+        outerDiameter: 85,
+        width: 17,
+        pitchDiameter: 72.5,
+        ballCount: 16,
+        ballDiameter: 6.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.0, BPFI: 8.0, BSF: 5.577, FTF: 0.5 }
+    },
+
+    "51113": {
+        name: "51113",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 65,
+        outerDiameter: 90,
+        width: 18,
+        pitchDiameter: 77.5,
+        ballCount: 16,
+        ballDiameter: 7.0,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.0, BPFI: 8.0, BSF: 5.536, FTF: 0.5 }
+    },
+
+    "51114": {
+        name: "51114",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 70,
+        outerDiameter: 100,
+        width: 19,
+        pitchDiameter: 85.0,
+        ballCount: 17,
+        ballDiameter: 7.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.5, BPFI: 8.5, BSF: 5.667, FTF: 0.5 }
+    },
+
+    "51115": {
+        name: "51115",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo'],
+        type: "Rodamiento axial de bolas",
+        innerDiameter: 75,
+        outerDiameter: 105,
+        width: 19,
+        pitchDiameter: 90.0,
+        ballCount: 17,
+        ballDiameter: 7.5,
+        contactAngle: 90,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 8.5, BPFI: 8.5, BSF: 6.0, FTF: 0.5 }
+    },
+
+    "6000-2RS": {
+        name: "6000-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 10,
+        outerDiameter: 26,
+        width: 8,
+        pitchDiameter: 18.0,
+        ballCount: 8,
+        ballDiameter: 4.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.111, BPFI: 4.889, BSF: 2.139, FTF: 0.3889 }
+    },
+
+    "6001-2RS": {
+        name: "6001-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 12,
+        outerDiameter: 28,
+        width: 8,
+        pitchDiameter: 20.0,
+        ballCount: 8,
+        ballDiameter: 4.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.2, BPFI: 4.8, BSF: 2.4, FTF: 0.4 }
+    },
+
+    "6002-2RS": {
+        name: "6002-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 15,
+        outerDiameter: 32,
+        width: 9,
+        pitchDiameter: 23.5,
+        ballCount: 8,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.234, BPFI: 4.766, BSF: 2.515, FTF: 0.4043 }
+    },
+
+    "6003-2RS": {
+        name: "6003-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 17,
+        outerDiameter: 35,
+        width: 10,
+        pitchDiameter: 26.0,
+        ballCount: 8,
+        ballDiameter: 4.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.308, BPFI: 4.692, BSF: 2.802, FTF: 0.4135 }
+    },
+
+    "6004-2RS": {
+        name: "6004-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 20,
+        outerDiameter: 42,
+        width: 12,
+        pitchDiameter: 31.0,
+        ballCount: 9,
+        ballDiameter: 5.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.702, BPFI: 5.298, BSF: 2.729, FTF: 0.4113 }
+    },
+
+    "6005-2RS": {
+        name: "6005-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 25,
+        outerDiameter: 47,
+        width: 12,
+        pitchDiameter: 36.0,
+        ballCount: 9,
+        ballDiameter: 5.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.812, BPFI: 5.188, BSF: 3.196, FTF: 0.4236 }
+    },
+
+    "6006-2RS": {
+        name: "6006-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 30,
+        outerDiameter: 55,
+        width: 13,
+        pitchDiameter: 42.5,
+        ballCount: 9,
+        ballDiameter: 6.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.812, BPFI: 5.188, BSF: 3.193, FTF: 0.4235 }
+    },
+
+    "6007-2RS": {
+        name: "6007-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 35,
+        outerDiameter: 62,
+        width: 14,
+        pitchDiameter: 48.5,
+        ballCount: 9,
+        ballDiameter: 7.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.851, BPFI: 5.149, BSF: 3.392, FTF: 0.4278 }
+    },
+
+    "6008-2RS": {
+        name: "6008-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 40,
+        outerDiameter: 68,
+        width: 15,
+        pitchDiameter: 54.0,
+        ballCount: 10,
+        ballDiameter: 7.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.352, BPFI: 5.648, BSF: 3.792, FTF: 0.4352 }
+    },
+
+    "6009-2RS": {
+        name: "6009-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 45,
+        outerDiameter: 75,
+        width: 16,
+        pitchDiameter: 60.0,
+        ballCount: 10,
+        ballDiameter: 7.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.375, BPFI: 5.625, BSF: 3.938, FTF: 0.4375 }
+    },
+
+    "6200-2RS": {
+        name: "6200-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 10,
+        outerDiameter: 30,
+        width: 9,
+        pitchDiameter: 20.0,
+        ballCount: 8,
+        ballDiameter: 5.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.0, BPFI: 5.0, BSF: 1.875, FTF: 0.375 }
+    },
+
+    "6201-2RS": {
+        name: "6201-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 12,
+        outerDiameter: 32,
+        width: 10,
+        pitchDiameter: 22.0,
+        ballCount: 8,
+        ballDiameter: 5.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.091, BPFI: 4.909, BSF: 2.086, FTF: 0.3864 }
+    },
+
+    "6202-2RS": {
+        name: "6202-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 15,
+        outerDiameter: 35,
+        width: 11,
+        pitchDiameter: 25.0,
+        ballCount: 8,
+        ballDiameter: 5.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.2, BPFI: 4.8, BSF: 2.4, FTF: 0.4 }
+    },
+
+    "6203-2RS": {
+        name: "6203-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 17,
+        outerDiameter: 40,
+        width: 12,
+        pitchDiameter: 28.5,
+        ballCount: 8,
+        ballDiameter: 5.95,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.165, BPFI: 4.835, BSF: 2.291, FTF: 0.3956 }
+    },
+
+    "6204-2RS": {
+        name: "6204-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 20,
+        outerDiameter: 47,
+        width: 14,
+        pitchDiameter: 33.5,
+        ballCount: 8,
+        ballDiameter: 6.75,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.194, BPFI: 4.806, BSF: 2.381, FTF: 0.3993 }
+    },
+
+    "6205-2RS": {
+        name: "6205-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 25,
+        outerDiameter: 52,
+        width: 15,
+        pitchDiameter: 38.5,
+        ballCount: 9,
+        ballDiameter: 7.14,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.665, BPFI: 5.335, BSF: 2.603, FTF: 0.4073 }
+    },
+
+    "6206-2RS": {
+        name: "6206-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 30,
+        outerDiameter: 62,
+        width: 16,
+        pitchDiameter: 46.0,
+        ballCount: 9,
+        ballDiameter: 8.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.717, BPFI: 5.283, BSF: 2.788, FTF: 0.413 }
+    },
+
+    "6207-2RS": {
+        name: "6207-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 35,
+        outerDiameter: 72,
+        width: 17,
+        pitchDiameter: 53.5,
+        ballCount: 10,
+        ballDiameter: 9.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.159, BPFI: 5.841, BSF: 2.888, FTF: 0.4159 }
+    },
+
+    "6208-2RS": {
+        name: "6208-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 40,
+        outerDiameter: 80,
+        width: 18,
+        pitchDiameter: 60.0,
+        ballCount: 10,
+        ballDiameter: 9.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.208, BPFI: 5.792, BSF: 3.079, FTF: 0.4208 }
+    },
+
+    "6209-2RS": {
+        name: "6209-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 45,
+        outerDiameter: 85,
+        width: 19,
+        pitchDiameter: 65.0,
+        ballCount: 10,
+        ballDiameter: 9.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.269, BPFI: 5.731, BSF: 3.348, FTF: 0.4269 }
+    },
+
+    "6210-2RS": {
+        name: "6210-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 50,
+        outerDiameter: 90,
+        width: 20,
+        pitchDiameter: 70.0,
+        ballCount: 10,
+        ballDiameter: 10.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 4.286, BPFI: 5.714, BSF: 3.429, FTF: 0.4286 }
+    },
+
+    "6300-2RS": {
+        name: "6300-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 10,
+        outerDiameter: 35,
+        width: 11,
+        pitchDiameter: 22.5,
+        ballCount: 7,
+        ballDiameter: 6.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 2.567, BPFI: 4.433, BSF: 1.742, FTF: 0.3667 }
+    },
+
+    "6301-2RS": {
+        name: "6301-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 12,
+        outerDiameter: 37,
+        width: 12,
+        pitchDiameter: 24.5,
+        ballCount: 7,
+        ballDiameter: 6.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 2.571, BPFI: 4.429, BSF: 1.752, FTF: 0.3673 }
+    },
+
+    "6302-2RS": {
+        name: "6302-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 15,
+        outerDiameter: 42,
+        width: 13,
+        pitchDiameter: 28.5,
+        ballCount: 8,
+        ballDiameter: 7.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.018, BPFI: 4.982, BSF: 1.913, FTF: 0.3772 }
+    },
+
+    "6303-2RS": {
+        name: "6303-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 17,
+        outerDiameter: 47,
+        width: 14,
+        pitchDiameter: 32.0,
+        ballCount: 8,
+        ballDiameter: 7.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.062, BPFI: 4.938, BSF: 2.016, FTF: 0.3828 }
+    },
+
+    "6304-2RS": {
+        name: "6304-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 20,
+        outerDiameter: 52,
+        width: 15,
+        pitchDiameter: 36.0,
+        ballCount: 8,
+        ballDiameter: 8.0,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.111, BPFI: 4.889, BSF: 2.139, FTF: 0.3889 }
+    },
+
+    "6305-2RS": {
+        name: "6305-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 25,
+        outerDiameter: 62,
+        width: 17,
+        pitchDiameter: 43.5,
+        ballCount: 8,
+        ballDiameter: 9.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.126, BPFI: 4.874, BSF: 2.18, FTF: 0.3908 }
+    },
+
+    "6306-2RS": {
+        name: "6306-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 30,
+        outerDiameter: 72,
+        width: 19,
+        pitchDiameter: 51.0,
+        ballCount: 9,
+        ballDiameter: 10.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.574, BPFI: 5.426, BSF: 2.326, FTF: 0.3971 }
+    },
+
+    "6307-2RS": {
+        name: "6307-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 35,
+        outerDiameter: 80,
+        width: 21,
+        pitchDiameter: 57.5,
+        ballCount: 9,
+        ballDiameter: 11.5,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.6, BPFI: 5.4, BSF: 2.4, FTF: 0.4 }
+    },
+
+    "6308-2RS": {
+        name: "6308-2RS",
+        brands: ['SKF', 'NSK', 'NTN', 'FAG', 'Koyo', 'SNR'],
+        type: "Rodamiento de bolas",
+        innerDiameter: 40,
+        outerDiameter: 90,
+        width: 23,
+        pitchDiameter: 65.0,
+        ballCount: 9,
+        ballDiameter: 12.7,
+        contactAngle: 0,
+        dataQuality: "approx",
+        source: "geometría estimada",
+        frequencies: { BPFO: 3.621, BPFI: 5.379, BSF: 2.461, FTF: 0.4023 }
     }
+
 };
 
 console.log('Base de datos de rodamientos cargada:', Object.keys(window.bearingDatabase).length, 'modelos');

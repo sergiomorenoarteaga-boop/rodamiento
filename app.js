@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  const T = window.T, LOC = window.I18N.LOC[window.I18N.lang];
   const DSP = window.DSP;
 
   // ---------- Ajustes guardados ----------
@@ -51,16 +52,24 @@
   function buildBearingList(filter) {
     const sel = $('bearingSelect'); const cur = store.get('bearing', '6205');
     sel.innerHTML = '';
-    const o = document.createElement('option'); o.value = 'custom'; o.textContent = 'Personalizado (introducir frecuencias)'; sel.appendChild(o);
+    const o = document.createElement('option'); o.value = 'custom'; o.textContent = T('Personalizado (introducir frecuencias)'); sel.appendChild(o);
     const groups = {};
     Object.keys(DB).forEach(k => {
-      const b = DB[k]; const txt = (k + ' ' + b.name).toLowerCase();
+      const b = DB[k];
+      const brandsStr = (b.brands || []).join(' ').toLowerCase();
+      const txt = (k + ' ' + b.name + ' ' + brandsStr).toLowerCase();
       if (filter && !txt.includes(filter.toLowerCase())) return;
       (groups[b.type] = groups[b.type] || []).push(k);
     });
     Object.keys(groups).forEach(t => {
-      const g = document.createElement('optgroup'); g.label = t;
-      groups[t].forEach(k => { const op = document.createElement('option'); op.value = k; op.textContent = DB[k].name; g.appendChild(op); });
+      const g = document.createElement('optgroup'); g.label = T(t);
+      groups[t].forEach(k => {
+        const op = document.createElement('option'); op.value = k;
+        const b = DB[k];
+        const brandLabel = b.brands && b.brands.length ? ' · ' + b.brands.join('/') : '';
+        op.textContent = b.name + brandLabel;
+        g.appendChild(op);
+      });
       sel.appendChild(g);
     });
     if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
@@ -77,7 +86,7 @@
     const v = $('bearingSelect').value; store.set('bearing', v);
     $('customBox').classList.toggle('hidden', v !== 'custom');
     const b = DB[v];
-    $('bearingInfo').textContent = b ? `${b.type} · ${b.innerDiameter}×${b.outerDiameter}×${b.width} mm · ${b.ballCount} elementos de ${b.ballDiameter} mm. ` + (b.dataQuality === 'ref' ? '✔ Geometría de tabla de referencia.' : '⚠ Geometría estimada: confirma con la ficha del fabricante o usa «Personalizado».') : 'Introduce los múltiplos de la ficha del fabricante.';
+    $('bearingInfo').textContent = b ? T('{0} · {1}×{2}×{3} mm · {4} elementos de {5} mm. ', T(b.type), b.innerDiameter, b.outerDiameter, b.width, b.ballCount, b.ballDiameter) + (b.dataQuality === 'ref' ? T('✔ Geometría de tabla de referencia.') : T('⚠ Geometría estimada: confirma con la ficha del fabricante o usa «Personalizado».')) + (b.brands && b.brands.length ? ' ' + b.brands.join(' · ') + '.' : '') : T('Introduce los múltiplos de la ficha del fabricante.');
     S.snr = { BPFO: -99, BPFI: -99, BSF: -99, FTF: -99 };
     buildLegend();
   }
@@ -99,13 +108,13 @@
 
   function micError(e) {
     const m = {
-      NotAllowedError: 'Permiso denegado. Permite el micrófono en el navegador y pulsa Iniciar otra vez.',
-      NotFoundError: 'No se encontró ningún micrófono.',
-      NotReadableError: 'El micrófono está ocupado por otra aplicación.',
-      OverconstrainedError: 'Ese micrófono ya no está disponible.',
-      SecurityError: 'El navegador exige HTTPS para usar el micrófono.'
+      NotAllowedError: T('Permiso denegado. Permite el micrófono en el navegador y pulsa Iniciar otra vez.'),
+      NotFoundError: T('No se encontró ningún micrófono.'),
+      NotReadableError: T('El micrófono está ocupado por otra aplicación.'),
+      OverconstrainedError: T('Ese micrófono ya no está disponible.'),
+      SecurityError: T('El navegador exige HTTPS para usar el micrófono.')
     };
-    return m[e && e.name] || ('No se pudo abrir el micrófono: ' + (e && e.message || e));
+    return m[e && e.name] || T('No se pudo abrir el micrófono: {0}', (e && e.message || e));
   }
 
   async function listMics(selectedId) {
@@ -114,9 +123,9 @@
     const sel = $('micSelect'); sel.innerHTML = '';
     devs.forEach((d, i) => {
       const o = document.createElement('option'); o.value = d.deviceId;
-      o.textContent = d.label || ('Micrófono ' + (i + 1)); sel.appendChild(o);
+      o.textContent = d.label || T('Micrófono {0}', i + 1); sel.appendChild(o);
     });
-    if (!devs.length) sel.innerHTML = '<option value="">Sin micrófonos</option>';
+    if (!devs.length) sel.innerHTML = '<option value="">' + T('Sin micrófonos') + '</option>';
     if (selectedId && [...sel.options].some(o => o.value === selectedId)) sel.value = selectedId;
   }
 
@@ -159,12 +168,13 @@
       sp.onaudioprocess = e => ringPush(e.inputBuffer.getChannelData(0));
       gain.connect(sp); sp.connect(mute); S.node = sp;
     }
-    track.addEventListener('ended', () => { if (S.mode === 'mic') { stopAll(); setStatus('off', 'Micrófono desconectado'); } });
+    track.addEventListener('ended', () => { if (S.mode === 'mic') { stopAll(); setStatus('off', T('Micrófono desconectado')); } });
     S.mode = 'mic'; store.set('mic', st.deviceId || wanted || '');
     await listMics(st.deviceId || wanted);
-    const lbl = track.label || 'Micrófono';
-    $('micInfo').textContent = `${lbl} · ${S.fs} Hz · ${st.channelCount || 1} canal${(st.channelCount || 1) > 1 ? 'es' : ''}` + (S.fs < 40000 ? ' · ⚠ frecuencia de muestreo baja' : '');
-    setStatus('on', 'Escuchando');
+    const lbl = track.label || T('Micrófono');
+    const nch = st.channelCount || 1;
+    $('micInfo').textContent = T('{0} · {1} Hz · {2}', lbl, S.fs, nch > 1 ? T('{0} canales', nch) : T('{0} canal', nch)) + (S.fs < 40000 ? T(' · ⚠ frecuencia de muestreo baja') : '');
+    setStatus('on', T('Escuchando'));
   }
 
   // ---------- Audio: simulador ----------
@@ -175,8 +185,8 @@
     S.fs = 48000; S.mode = 'demo'; S.filled = 0; S.w = 0;
     demo.t = 0; demo.last = performance.now(); demo.imp = []; demo.next = { BPFO: 0, BPFI: 0, BSF: 0 };
     demo.timer = setInterval(demoTick, 25);
-    $('micInfo').textContent = 'Señal simulada · 48000 Hz';
-    setStatus('demo', 'Demo');
+    $('micInfo').textContent = T('Señal simulada · 48000 Hz');
+    setStatus('demo', T('Demo'));
   }
   function demoTick() {
     const now = performance.now(); let n = Math.round((now - demo.last) / 1000 * S.fs); demo.last = now;
@@ -219,8 +229,8 @@
     if (S.ctx) { try { S.ctx.close(); } catch (e) {} }
     S.stream = S.ctx = S.node = S.gainNode = null;
     if (!keepUi) {
-      S.mode = 'off'; setStatus('off', 'Parado');
-      $('micInfo').textContent = 'Sin conexión';
+      S.mode = 'off'; setStatus('off', T('Parado'));
+      $('micInfo').textContent = T('Sin conexión');
     }
   }
 
@@ -228,8 +238,8 @@
     const p = $('statusPill'); p.className = 'pill ' + cls; p.textContent = txt;
     const run = S.mode !== 'off' || cls !== 'off';
     const b = $('btnStart');
-    b.textContent = (cls === 'on') ? '■ Parar' : '🎤 Iniciar'; b.classList.toggle('stop', cls === 'on');
-    $('btnDemo').textContent = (cls === 'demo') ? '■ Parar demo' : '▶ Demo';
+    b.textContent = (cls === 'on') ? T('■ Parar') : T('🎤 Iniciar'); b.classList.toggle('stop', cls === 'on');
+    $('btnDemo').textContent = (cls === 'demo') ? T('■ Parar demo') : T('▶ Demo');
     $('demoCard').style.display = (cls === 'demo') ? '' : 'none';
   }
 
@@ -306,21 +316,21 @@
       S.snr[f.key] = S.snr[f.key] < -50 ? v : S.snr[f.key] * 0.6 + v * 0.4;
     });
     S.envFmax = Math.min(S.fs / 2, Math.max(300, Math.min(2500, (fh.BPFI || 100) * 3.3)));
-    $('envInfo').textContent = `banda ${Math.round(band[0])}–${Math.round(band[1])} Hz · curtosis ${S.kurt.toFixed(1)}`;
+    $('envInfo').textContent = T('banda {0}–{1} Hz · curtosis {2}', Math.round(band[0]), Math.round(band[1]), S.kurt.toFixed(1));
   }
 
   function verdict() {
     const sens = +$('sens').value, rpm = currentRpm();
-    if (S.mode === 'off') return { cls: '', t: 'Esperando', s: 'Pulsa Iniciar o Demo' };
-    if (S.filled < ENV_N) return { cls: '', t: 'Cargando…', s: 'Llenando memoria de señal' };
-    if (S.levelDb < -75) return { cls: 'warn', t: 'Señal débil', s: 'Acerca el micrófono o sube la ganancia' };
-    if (!rpm) return { cls: '', t: 'Buscando giro', s: 'Detectando RPM…' };
+    if (S.mode === 'off') return { cls: '', t: T('Esperando'), s: T('Pulsa Iniciar o Demo') };
+    if (S.filled < ENV_N) return { cls: '', t: T('Cargando…'), s: T('Llenando memoria de señal') };
+    if (S.levelDb < -75) return { cls: 'warn', t: T('Señal débil'), s: T('Acerca el micrófono o sube la ganancia') };
+    if (!rpm) return { cls: '', t: T('Buscando giro'), s: T('Detectando RPM…') };
     let worst = null;
     FAULTS.forEach(f => { const v = S.snr[f.key]; if (v > -50 && (!worst || v > worst.v)) worst = { f, v }; });
-    if (!worst) return { cls: '', t: 'Calculando', s: '' };
-    if (worst.v >= sens) return { cls: 'bad', t: 'Fallo probable', s: worst.f.name + ' · +' + worst.v.toFixed(0) + ' dB' };
-    if (worst.v >= sens * 0.75) return { cls: 'warn', t: 'Atención', s: worst.f.name + ' · +' + worst.v.toFixed(0) + ' dB' };
-    return { cls: 'ok', t: 'Normal', s: 'Sin firmas de fallo' };
+    if (!worst) return { cls: '', t: T('Calculando'), s: '' };
+    if (worst.v >= sens) return { cls: 'bad', t: T('Fallo probable'), s: T(worst.f.name) + ' · +' + worst.v.toFixed(0) + ' dB' };
+    if (worst.v >= sens * 0.75) return { cls: 'warn', t: T('Atención'), s: T(worst.f.name) + ' · +' + worst.v.toFixed(0) + ' dB' };
+    return { cls: 'ok', t: T('Normal'), s: T('Sin firmas de fallo') };
   }
 
   // ---------- Dibujo ----------
@@ -388,7 +398,7 @@
     g.font = (10 * d) + 'px system-ui'; g.fillStyle = '#5b6b8c'; g.strokeStyle = '#16213a'; g.lineWidth = d;
     for (let v = yMin; v <= yMax; v += 20) { const y = top + (yMax - v) / (yMax - yMin) * ph; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillText(v + ' dB', 4 * d, y - 2 * d); }
     ticks(fmin, fmax, log).forEach(t => { const x = fx(t, fmin, fmax, W, log); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke(); g.fillText(fmtHz(t), x + 2 * d, H - 5 * d); });
-    if (!S.spec) { g.fillStyle = '#5b6b8c'; g.font = (14 * d) + 'px system-ui'; g.fillText('Sin señal. Pulsa Iniciar o Demo.', 16 * d, H / 2); return; }
+    if (!S.spec) { g.fillStyle = '#5b6b8c'; g.font = (14 * d) + 'px system-ui'; g.fillText(T('Sin señal. Pulsa Iniciar o Demo.'), 16 * d, H / 2); return; }
     const bin = S.fs / SPEC_N, yv = v => top + Math.max(0, Math.min(1, (yMax - v) / (yMax - yMin))) * ph;
     // curva
     const path = (arr) => {
@@ -468,7 +478,7 @@
       const fr = log ? (Math.log10(t) - Math.log10(fmin)) / (Math.log10(fmax) - Math.log10(fmin)) : (t - fmin) / (fmax - fmin), y = H - fr * H;
       g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillText(fmtHz(t) + ' Hz', 4 * d, y - 2 * d);
     });
-    g.textAlign = 'right'; g.fillText('ahora', W - 4 * d, H - 4 * d);
+    g.textAlign = 'right'; g.fillText(T('ahora'), W - 4 * d, H - 4 * d);
   }
 
   function drawEnvelope() {
@@ -477,7 +487,7 @@
     const fmin = 0, fmax = S.envFmax, top = 8 * d, bot = H - 18 * d, ph = bot - top;
     g.font = (10 * d) + 'px system-ui'; g.fillStyle = '#5b6b8c'; g.strokeStyle = '#16213a'; g.lineWidth = d;
     ticks(fmin, fmax, false).forEach(t => { const x = fx(t, fmin, fmax, W, false); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke(); g.fillText(fmtHz(t) + ' Hz', x + 2 * d, H - 5 * d); });
-    if (!S.env) { g.font = (14 * d) + 'px system-ui'; g.fillText('Esperando datos…', 16 * d, H / 2); return; }
+    if (!S.env) { g.font = (14 * d) + 'px system-ui'; g.fillText(T('Esperando datos…'), 16 * d, H / 2); return; }
     const bin = S.fs / ENV_N, k0 = Math.max(2, Math.floor(3 / bin)), k1 = Math.min(S.env.length - 1, Math.floor(fmax / bin));
     let mx = 1e-9; for (let k = k0; k <= k1; k++) if (S.env[k] > mx) mx = S.env[k];
     S.envMax = S.envMax === undefined ? mx : S.envMax * 0.85 + mx * 0.15;
@@ -511,9 +521,9 @@
 
   function buildLegend() {
     const fh = faultHz(), l = $('legend'); l.innerHTML = '';
-    [{ key: '1X', color: '#e5e7eb', name: 'Giro 1×' }].concat(FAULTS).forEach(f => {
+    [{ key: '1X', color: '#e5e7eb', name: T('Giro 1×') }].concat(FAULTS).forEach(f => {
       const s = document.createElement('span'); const hz = fh[f.key];
-      s.innerHTML = `<i style="background:${f.color}"></i>${f.name}${f.key === '1X' ? '' : ' (' + f.key + ')'}: ${hz ? hz.toFixed(1) + ' Hz' : '—'}`;
+      s.innerHTML = `<i style="background:${f.color}"></i>${T(f.name)}${f.key === '1X' ? '' : ' (' + f.key + ')'}: ${hz ? hz.toFixed(1) + ' Hz' : '—'}`;
       l.appendChild(s);
     });
   }
@@ -532,21 +542,21 @@
     // medidor
     const pct = Math.max(0, Math.min(100, (S.levelDb + 60) / 60 * 100)), pp = Math.max(0, Math.min(100, (S.peakDb + 60) / 60 * 100));
     $('meterBar').style.width = pct + '%'; $('meterPeak').style.left = pp + '%';
-    $('levelTxt').textContent = S.mode === 'off' ? '— dBFS' : `${S.levelDb.toFixed(0)} dBFS (pico ${S.peakDb.toFixed(0)})`;
-    $('noiseTxt').textContent = S.mode === 'off' ? 'ruido: —' : `ruido: ${S.noiseDb.toFixed(0)} dB`;
+    $('levelTxt').textContent = S.mode === 'off' ? '— dBFS' : T('{0} dBFS (pico {1})', S.levelDb.toFixed(0), S.peakDb.toFixed(0));
+    $('noiseTxt').textContent = S.mode === 'off' ? T('ruido: —') : T('ruido: {0} dB', S.noiseDb.toFixed(0));
     $('clipWarn').classList.toggle('hidden', !(S.mode !== 'off' && S.peakDb > -1));
-    if (rpmMode() === 'auto') $('rpmHint').textContent = S.rpmAuto ? `Auto: ${Math.round(S.rpmAuto)} RPM detectadas (${(S.rpmAuto / 60).toFixed(1)} Hz).` : 'Auto: buscando el tono de giro (1×) y sus armónicos…';
-    else $('rpmHint').textContent = 'Manual: usa las RPM que escribes.';
+    if (rpmMode() === 'auto') $('rpmHint').textContent = S.rpmAuto ? T('Auto: {0} RPM detectadas ({1} Hz).', Math.round(S.rpmAuto), (S.rpmAuto / 60).toFixed(1)) : T('Auto: buscando el tono de giro (1×) y sus armónicos…');
+    else $('rpmHint').textContent = T('Manual: usa las RPM que escribes.');
     // tabla
     const fh = faultHz(), sens = +$('sens').value, t = $('faultTable');
-    if (!t.children.length) FAULTS.forEach(f => { const r = document.createElement('div'); r.className = 'frow'; r.id = 'fr_' + f.key; r.innerHTML = `<span><b style="color:${f.color}">●</b> ${f.name}</span><span class="hz"></span><span class="bar"><i></i></span><span class="st"></span>`; t.appendChild(r); });
+    if (!t.children.length) FAULTS.forEach(f => { const r = document.createElement('div'); r.className = 'frow'; r.id = 'fr_' + f.key; r.innerHTML = `<span><b style="color:${f.color}">●</b> ${T(f.name)}</span><span class="hz"></span><span class="bar"><i></i></span><span class="st"></span>`; t.appendChild(r); });
     FAULTS.forEach(f => {
       const r = $('fr_' + f.key), s = S.snr[f.key], ok = s > -50;
       r.querySelector('.hz').textContent = fh[f.key] ? fh[f.key].toFixed(1) + ' Hz' : '—';
       const bar = r.querySelector('.bar i'); bar.style.width = ok ? Math.max(2, Math.min(100, s / (sens * 1.4) * 100)) + '%' : '0%';
       const cls = !ok ? '' : s >= sens ? 'bad' : s >= sens * 0.75 ? 'warn' : 'ok';
       bar.style.background = cls === 'bad' ? 'var(--bad)' : cls === 'warn' ? 'var(--warn)' : 'var(--ok)';
-      const st = r.querySelector('.st'); st.className = 'st ' + cls; st.textContent = !ok ? '—' : cls === 'bad' ? 'FALLO' : cls === 'warn' ? 'Atención' : 'Normal';
+      const st = r.querySelector('.st'); st.className = 'st ' + cls; st.textContent = !ok ? '—' : cls === 'bad' ? T('FALLO') : cls === 'warn' ? T('Atención') : T('Normal');
     });
     buildLegend();
   }
@@ -559,7 +569,7 @@
   // ---------- Eventos ----------
   $('btnStart').addEventListener('click', async () => {
     if (S.mode === 'mic') { stopAll(); return; }
-    try { await startMic(); } catch (e) { stopAll(); setStatus('off', 'Error'); $('micInfo').textContent = micError(e); }
+    try { await startMic(); } catch (e) { stopAll(); setStatus('off', T('Error')); $('micInfo').textContent = micError(e); }
   });
   $('btnDemo').addEventListener('click', () => { if (S.mode === 'demo') stopAll(); else startDemo(); });
   $('micSelect').addEventListener('change', async () => {
@@ -588,7 +598,7 @@
   $('demoSev').addEventListener('input', () => { $('demoSevOut').textContent = $('demoSev').value + '%'; });
   $('btnMenu').addEventListener('click', () => $('side').classList.toggle('open'));
   const hov = e => { const r = cv.spec.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; S.hoverX = Math.max(0, Math.min(r.width, p.clientX - r.left)); };
-  cv.spec.addEventListener('pointermove', hov); cv.spec.addEventListener('pointerleave', () => { S.hoverX = null; $('specHover').textContent = 'Mueve el dedo o el ratón sobre la gráfica'; });
+  cv.spec.addEventListener('pointermove', hov); cv.spec.addEventListener('pointerleave', () => { S.hoverX = null; $('specHover').textContent = T('Mueve el dedo o el ratón sobre la gráfica'); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ctx && S.ctx.state === 'suspended') S.ctx.resume(); });
 
   // ---------- Inicio ----------
@@ -608,5 +618,5 @@
   setInterval(updateUi, 200);
   requestAnimationFrame(frame);
   window.__rod = { S, DSP, startDemo, stopAll, currentRpm, verdict, orders };
-  window.RodApp = { S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, currentRpm, rpmMode };
+  window.RodApp = { T, LOC, LANG: window.I18N.lang, S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, currentRpm, rpmMode };
 })();
