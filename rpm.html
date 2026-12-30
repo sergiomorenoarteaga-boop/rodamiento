@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Averiguar RPM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1220;--panel:#111a2e;--panel2:#16213a;--line:#223052;--txt:#e6edf7;--mut:#8a99b8;--acc:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+html,body{background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top b{font-size:16px}
+.wrap{max-width:720px;margin:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card h3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 14px;border-radius:10px;font:inherit;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--acc);color:#04222b;border-color:var(--acc);font-weight:700}
+.btn.ghost{background:transparent}
+.btn.full{width:100%;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row .btn{flex:1}
+.row2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.muted{color:var(--mut)}.small{font-size:12px}.hidden{display:none!important}
+.steps{margin-left:20px;display:flex;flex-direction:column;gap:6px}
+.stage{position:relative;margin:auto;width:100%;max-width:calc(62vh * 1.7778);aspect-ratio:16/9;background:#070d1a;border-radius:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.stmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--mut);pointer-events:none}
+.vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.meas{margin-top:8px;font-weight:600;min-height:20px}
+.big{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1.1}
+.big small{font-size:16px;color:var(--mut);margin-left:8px;font-weight:400}
+input[type=range]{width:100%;height:40px;margin-top:6px;accent-color:var(--acc)}
+.fine{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+select,input[type=number]{width:100%;margin-top:4px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit;min-height:44px}
+label.chk{display:flex;align-items:center;gap:10px;color:var(--txt);font-size:15px}
+label.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.res b{font-size:20px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="btn ghost" href="index.html">← Volver</a>
+  <b>Averiguar RPM</b>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h3>Cómo se hace</h3>
+    <ol class="steps">
+      <li>Pega UNA marca clara (cinta blanca) en la pieza que gira.</li>
+      <li>Ilumina bien la pieza y apunta la cámara. Con poca luz sale borrosa.</li>
+      <li>Toca la imagen donde pasa la marca y pulsa Medir RPM. Espera unos segundos.</li>
+      <li>Confirma: afina la barra hasta que la marca se quede quieta.</li>
+      <li>Si ves la marca en dos sitios a la vez, la prueba va al doble de la real: baja.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="stage" id="stage">
+      <canvas id="cv" width="640" height="360"></canvas>
+      <div id="stMsg" class="stmsg">Abre la cámara o prueba sin cámara.</div>
+    </div>
+    <video id="vid" class="vid" playsinline muted autoplay></video>
+    <div class="muted small" style="margin-top:8px">Toca la imagen donde pasa la marca.</div>
+    <div id="note" class="muted small"></div>
+    <div class="row">
+      <button id="btnCam" class="btn primary">📷 Abrir cámara</button>
+      <button id="btnDemo" class="btn ghost">▶ Prueba sin cámara</button>
+    </div>
+    <button id="btnMeas" class="btn primary full">🔍 Medir RPM</button>
+    <div id="measMsg" class="meas"></div>
+    <div class="row2 muted small"><span id="camInfo"></span><span id="rate"></span></div>
+  </section>
+
+  <section class="card">
+    <h3>Velocidad de prueba</h3>
+    <div class="big"><span id="rpmBig">900</span><small>RPM</small></div>
+    <input id="rpmRange" type="range" min="30" max="1800" step="1" value="900" aria-label="RPM">
+    <div class="fine">
+      <button class="btn" data-d="-10">−10</button>
+      <button class="btn" data-d="-1">−1</button>
+      <button class="btn" data-d="1">+1</button>
+      <button class="btn" data-d="10">+10</button>
+    </div>
+    <label>RPM
+      <input id="rpmNum" type="number" min="30" max="1800" step="0.1" value="900">
+    </label>
+    <div id="capTxt" class="muted small" style="margin-top:8px"></div>
+
+    <label class="chk"><input type="checkbox" id="dim" checked><span>Tonos claro y oscuro</span></label>
+    <div class="muted small">Atenúa la imagen entre destellos. Si te molesta el parpadeo, desactívalo.</div>
+    <label>Destello
+      <select id="duty"><option value="thin">Fino</option><option value="normal" selected>Normal</option><option value="wide">Ancho</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="short"><span>Exposición corta (menos borroso)</span></label>
+    <div id="hint" class="muted small"></div>
+  </section>
+
+  <section class="card res">
+    <h3>Resultado</h3>
+    <div class="grid2">
+      <div><span class="k">Frecuencia</span><b id="hz">—</b></div>
+      <div><span class="k">Velocidad lineal</span><b id="lin">—</b></div>
+    </div>
+    <label>Diámetro de la pieza (mm)
+      <input id="diam" type="number" min="1" step="1" placeholder="150">
+    </label>
+    <button id="btnUse" class="btn primary full">✔ Usar este valor en el análisis</button>
+  </section>
+
+</main>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.T || function (s) { var r = s; for (var i = 1; i < arguments.length; i++) r = r.split('{' + (i - 1) + '}').join(arguments[i]); return r; };
+  if (window.I18N) window.I18N.applyDom();
+  document.title = T('Averiguar RPM');
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MAX_RPM = 1800, MIN_RPM = 30, DEMO_RPM = 1470, DEMO_FPS = 60, MEAS_SECS = 6;
+  var DUTY = { thin: 0.08, normal: 0.16, wide: 0.25 };
+  var st = {
+    rpm: 900, cap: MAX_RPM, duty: DUTY.normal, dim: true, have: false, mode: 'off', stream: null, raf: 0,
+    sel: 0, tot: 0, lastK: -1, lastT: null, dtAvg: 0, nf: 0, meas: null, measSec: -1, roi: { x: 0.5, y: 0.5, size: 0.22 }
+  };
+
+  function sget(k, d) { try { var v = localStorage.getItem('rod.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function sset(k, v) { try { localStorage.setItem('rod.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  // ¿Este fotograma entra en el destello? La ventana está centrada en la fase 0 del giro de prueba.
+  function isSel(t, rpm, duty) {
+    var x = t * rpm / 60, p = x - Math.floor(x);
+    return p < duty / 2 || p > 1 - duty / 2;
+  }
+
+  // Hora de cada fotograma de la cámara. Si el navegador da la hora real de captura se usa esa.
+  // Si no, se ajusta una recta (número de fotograma -> hora) para quitar el temblor de la hora de llegada.
+  function makeClock() {
+    var pts = [], n = 0;
+    return function (now, md) {
+      if (md && typeof md.captureTime === 'number' && isFinite(md.captureTime) && md.captureTime > 0) return md.captureTime / 1000;
+      var k = (md && typeof md.presentedFrames === 'number') ? md.presentedFrames : ++n;
+      pts.push([k, now / 1000]);
+      if (pts.length > 120) pts.shift();
+      var m = pts.length;
+      if (m < 10) return now / 1000;
+      var k0 = pts[0][0], t0 = pts[0][1], sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (var i = 0; i < m; i++) { var x = pts[i][0] - k0, y = pts[i][1] - t0; sx += x; sy += y; sxx += x * x; sxy += x * y; }
+      var den = m * sxx - sx * sx;
+      if (den <= 0) return now / 1000;
+      var b = (m * sxy - sx * sy) / den, a = (sy - b * sx) / m;
+      return t0 + a + b * (k - k0);
+    };
+  }
+
+  // Busca la frecuencia del giro en la luz de la zona elegida. Usa las horas reales de cada fotograma.
+  // Devuelve { f: Hz, conf: cuánto destaca el pico } o null si hay pocos datos.
+  function analyze(ts, vs, fmax) {
+    var n = ts.length;
+    if (n < 30) return null;
+    var t0 = ts[0], T = ts[n - 1] - t0;
+    if (T < 2) return null;
+    var i, sx = 0, sxx = 0, sy = 0, sxy = 0, u;
+    for (i = 0; i < n; i++) { u = ts[i] - t0; sx += u; sxx += u * u; sy += vs[i]; sxy += u * vs[i]; }
+    var den = n * sxx - sx * sx, b = den > 0 ? (n * sxy - sx * sy) / den : 0, a = (sy - b * sx) / n;
+    var x = new Float64Array(n), us = new Float64Array(n);
+    for (i = 0; i < n; i++) {
+      u = ts[i] - t0; us[i] = u;
+      x[i] = (vs[i] - (a + b * u)) * (0.5 - 0.5 * Math.cos(2 * Math.PI * u / T));
+    }
+    var df = 0.02, imin = Math.ceil(0.4 / df), imax = Math.floor(fmax / df);
+    if (imax <= imin + 3) return null;
+    var P = new Float64Array(3 * imax + 2), k, c, s, ph;
+    for (k = 1; k < P.length; k++) {
+      c = 0; s = 0;
+      for (i = 0; i < n; i++) { ph = 6.283185307179586 * k * df * us[i]; c += x[i] * Math.cos(ph); s += x[i] * Math.sin(ph); }
+      P[k] = c * c + s * s;
+    }
+    var S = new Float64Array(imax + 1), best = imin;
+    for (k = imin; k <= imax; k++) {
+      S[k] = P[k] + 0.3 * P[2 * k] + 0.15 * P[3 * k];
+      if (S[k] > S[best]) best = k;
+    }
+    var sorted = Array.prototype.slice.call(S, imin, imax + 1).sort(function (p, q) { return p - q; });
+    var med = sorted[sorted.length >> 1] || 1e-12;
+    var f = best * df;
+    if (best > imin && best < imax) {
+      var l = S[best - 1], m0 = S[best], r = S[best + 1], d = l - 2 * m0 + r;
+      if (d < 0) f = (best + 0.5 * (l - r) / d) * df;
+    }
+    return { f: f, conf: S[best] / Math.max(med, 1e-12) };
+  }
+
+  var cv = $('cv'), cx = cv.getContext('2d');
+  var off = document.createElement('canvas'), ox = off.getContext('2d');
+  var rc = document.createElement('canvas'); rc.width = rc.height = 24;
+  var rx = rc.getContext('2d', { willReadFrequently: true });
+  var vid = $('vid'), clock = null;
+
+  function sampleRoi(src, w, h) {
+    var s = Math.max(8, Math.round(Math.min(w, h) * st.roi.size));
+    var x = clamp(Math.round(st.roi.x * w - s / 2), 0, w - s), y = clamp(Math.round(st.roi.y * h - s / 2), 0, h - s);
+    rx.drawImage(src, x, y, s, s, 0, 0, 24, 24);
+    var d = rx.getImageData(0, 0, 24, 24).data, sum = 0;
+    for (var i = 0; i < d.length; i += 4) sum += d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+    return sum / (d.length / 4);
+  }
+  function drawRoi(w, h) {
+    var s = Math.max(8, Math.round(Math.min(w, h) * st.roi.size));
+    var x = clamp(Math.round(st.roi.x * w - s / 2), 0, w - s), y = clamp(Math.round(st.roi.y * h - s / 2), 0, h - s);
+    cx.lineWidth = Math.max(2, w / 320); cx.strokeStyle = st.meas ? '#fbbf24' : '#22d3ee';
+    cx.strokeRect(x, y, s, s);
+  }
+
+  function updateCap() {
+    if (!st.dtAvg) return;
+    var fps = Math.round(1 / st.dtAvg / 5) * 5;
+    if (fps < 5) return;
+    var cap = Math.min(MAX_RPM, fps * 30);
+    st.cap = cap;
+    $('rpmRange').max = cap; $('rpmNum').max = cap;
+    $('capTxt').textContent = T('Tope con tu cámara: {0} RPM ({1} fotogramas por segundo). Si la máquina gira más rápido, el valor sale falso. Compara con el sonido (Auto).', cap, fps);
+    if (st.rpm > cap) setRpm(cap);
+  }
+
+  function onFrame(t, src, w, h) {
+    if (!w || !h) return;
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w; cv.height = h; off.width = w; off.height = h; st.have = false;
+      var sg = $('stage'); sg.style.aspectRatio = w + ' / ' + h; sg.style.maxWidth = 'calc(62vh * ' + (w / h).toFixed(4) + ')';
+    }
+    if (st.lastT !== null) {
+      var dt = t - st.lastT;
+      if (dt > 0.002 && dt < 0.5) { st.dtAvg = st.dtAvg ? st.dtAvg * 0.95 + dt * 0.05 : dt; st.nf++; if (st.nf === 12 || st.nf % 30 === 0) updateCap(); }
+    }
+    st.lastT = t;
+    var sel = isSel(t, st.rpm, st.duty);
+    st.tot++;
+    if (sel || !st.have) { ox.drawImage(src, 0, 0, w, h); st.have = true; }
+    if (sel) st.sel++;
+    if (st.meas) {
+      var m = st.meas;
+      if (m.t0 === null) m.t0 = t;
+      m.ts.push(t); m.vs.push(sampleRoi(src, w, h));
+      var left = Math.max(0, Math.ceil(MEAS_SECS - (t - m.t0)));
+      if (left !== st.measSec) { st.measSec = left; $('measMsg').textContent = T('Midiendo… {0} s', left); }
+      if (t - m.t0 >= MEAS_SECS) finishMeasure();
+    }
+    cx.drawImage(off, 0, 0);
+    if (st.dim && !sel) { cx.fillStyle = 'rgba(0,0,0,0.55)'; cx.fillRect(0, 0, w, h); }
+    drawRoi(w, h);
+  }
+
+  function startMeasure() {
+    if (st.mode === 'off') { $('measMsg').textContent = T('Abre primero la cámara o la prueba.'); return; }
+    if (st.meas) return;
+    st.meas = { t0: null, ts: [], vs: [] }; st.measSec = -1;
+    $('btnMeas').disabled = true;
+  }
+  function finishMeasure() {
+    var m = st.meas; st.meas = null; $('btnMeas').disabled = false;
+    var fmax = Math.min(30, st.cap / 60);
+    var r = analyze(m.ts, m.vs, fmax);
+    if (!r || r.conf < 15) { $('measMsg').textContent = T('No se ve un giro claro. Acerca la cámara, da más luz y toca donde pasa la marca.'); return; }
+    var rpm = r.f * 60;
+    setRpm(rpm);
+    $('measMsg').textContent = T('Medido: {0} RPM ({1} Hz)', fmt(Math.round(rpm * 10) / 10), r.f.toFixed(2)) + (r.conf < 30 ? ' · ' + T('Señal débil: confirma con la imagen quieta.') : '');
+  }
+
+  // ---- Prueba sin cámara: un disco con una marca que gira a DEMO_RPM, "filmado" a DEMO_FPS fotogramas por segundo
+  var dcv = document.createElement('canvas'); dcv.width = 640; dcv.height = 360;
+  var dx = dcv.getContext('2d');
+  function drawDemo(t) {
+    dx.fillStyle = '#10161f'; dx.fillRect(0, 0, 640, 360);
+    dx.save(); dx.translate(320, 180);
+    dx.beginPath(); dx.arc(0, 0, 140, 0, 6.2832); dx.fillStyle = '#3a4558'; dx.fill();
+    dx.lineWidth = 6; dx.strokeStyle = '#5b6b86'; dx.stroke();
+    dx.rotate(2 * Math.PI * (DEMO_RPM / 60) * t);
+    dx.fillStyle = '#7d8aa3'; dx.fillRect(0, -2, 90, 4);
+    dx.fillStyle = '#ffffff'; dx.fillRect(90, -14, 44, 28);
+    dx.fillStyle = '#22d3ee'; dx.beginPath(); dx.arc(0, 0, 14, 0, 6.2832); dx.fill();
+    dx.restore();
+  }
+  function demoLoop(now) {
+    if (st.mode !== 'demo') return;
+    var k = Math.floor(now / 1000 * DEMO_FPS);
+    if (k !== st.lastK) { st.lastK = k; var t = k / DEMO_FPS; drawDemo(t); onFrame(t, dcv, 640, 360); }
+    st.raf = requestAnimationFrame(demoLoop);
+  }
+
+  // ---- Interfaz
+  function msg(text) { var m = $('stMsg'); m.textContent = text || ''; m.classList.toggle('hidden', !text); }
+  function setUi() {
+    $('btnCam').textContent = st.mode === 'cam' ? T('■ Parar') : T('📷 Abrir cámara');
+    $('btnDemo').textContent = st.mode === 'demo' ? T('■ Parar') : T('▶ Prueba sin cámara');
+    $('note').textContent = st.mode === 'demo' ? T('Prueba: este disco simulado gira a {0} RPM. Busca dónde la marca se queda quieta.', DEMO_RPM) : '';
+    if (st.mode === 'off') { cx.clearRect(0, 0, cv.width, cv.height); msg(T('Abre la cámara o prueba sin cámara.')); }
+    else msg('');
+  }
+  function stopAll() {
+    if (st.raf) cancelAnimationFrame(st.raf);
+    st.raf = 0; st.meas = null; st.measSec = -1;
+    if (st.stream) st.stream.getTracks().forEach(function (tr) { tr.stop(); });
+    st.stream = null; st.mode = 'off'; st.have = false; st.lastK = -1; st.lastT = null; st.dtAvg = 0; st.nf = 0; st.cap = MAX_RPM;
+    try { vid.srcObject = null; } catch (e) {}
+    $('camInfo').textContent = ''; $('rate').textContent = ''; $('capTxt').textContent = ''; $('btnMeas').disabled = false;
+    $('rpmRange').max = MAX_RPM; $('rpmNum').max = MAX_RPM;
+  }
+  function startDemo() {
+    if (st.mode === 'demo') { stopAll(); setUi(); return; }
+    stopAll(); st.mode = 'demo'; st.roi = { x: 0.5, y: 0.19, size: 0.22 }; setUi();
+    st.raf = requestAnimationFrame(demoLoop);
+  }
+  function applyExposure() {
+    if (st.mode !== 'cam' || !st.stream) return;
+    var tr = st.stream.getVideoTracks()[0];
+    if (!tr || !tr.getCapabilities) return;
+    var caps = tr.getCapabilities(), adv = {}, want = $('short').checked;
+    if (want) {
+      if (!caps.exposureTime || !caps.exposureMode || caps.exposureMode.indexOf('manual') < 0) {
+        $('short').checked = false; $('hint').textContent = T('Tu móvil no deja ajustar la exposición.'); return;
+      }
+      adv.exposureMode = 'manual';
+      adv.exposureTime = clamp(10, caps.exposureTime.min, caps.exposureTime.max); // unidades de 0,1 ms
+      if (caps.iso) adv.iso = caps.iso.max;
+    } else {
+      adv.exposureMode = 'continuous';
+    }
+    $('hint').textContent = '';
+    tr.applyConstraints({ advanced: [adv] }).catch(function () {
+      $('short').checked = false; $('hint').textContent = T('Tu móvil no deja ajustar la exposición.');
+    });
+  }
+  function startCam() {
+    if (st.mode === 'cam') { stopAll(); setUi(); return; }
+    stopAll();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg(T('Este navegador no puede usar la cámara.')); return; }
+    if (!('requestVideoFrameCallback' in HTMLVideoElement.prototype)) { msg(T('Este navegador no es compatible. Usa Chrome.')); return; }
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 60 } },
+      audio: false
+    }).then(function (s) {
+      st.stream = s; st.mode = 'cam'; st.roi = { x: 0.5, y: 0.5, size: 0.22 }; clock = makeClock(); vid.srcObject = s;
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+      var tr = s.getVideoTracks()[0], set = tr && tr.getSettings ? tr.getSettings() : {};
+      $('camInfo').textContent = set.frameRate ? T('Cámara: {0} fotogramas por segundo', Math.round(set.frameRate)) : '';
+      setUi(); applyExposure();
+      var cb = function (now, md) {
+        if (st.stream !== s) return;
+        onFrame(clock(now, md), vid, vid.videoWidth, vid.videoHeight);
+        vid.requestVideoFrameCallback(cb);
+      };
+      vid.requestVideoFrameCallback(cb);
+    }).catch(function (e) {
+      st.mode = 'off'; setUi();
+      msg(T('No se pudo abrir la cámara ({0}).', e && e.name ? e.name : '?'));
+    });
+  }
+
+  function fmt(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1); }
+  function results() {
+    var hz = st.rpm / 60, d = parseFloat($('diam').value);
+    $('hz').textContent = hz.toFixed(2) + ' Hz';
+    if (d > 0) { var v = Math.PI * d / 1000 * hz; $('lin').textContent = T('{0} m/s · {1} m/min', v.toFixed(2), (v * 60).toFixed(1)); }
+    else $('lin').textContent = '—';
+  }
+  function setRpm(v) {
+    if (!isFinite(v)) return;
+    v = clamp(Math.round(v * 10) / 10, MIN_RPM, st.cap);
+    st.rpm = v;
+    $('rpmBig').textContent = fmt(v);
+    $('rpmRange').value = v;
+    if (document.activeElement !== $('rpmNum')) $('rpmNum').value = v;
+    results();
+  }
+
+  $('btnCam').addEventListener('click', startCam);
+  $('btnDemo').addEventListener('click', startDemo);
+  $('btnMeas').addEventListener('click', startMeasure);
+  cv.addEventListener('click', function (ev) {
+    var r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    st.roi.x = clamp((ev.clientX - r.left) / r.width, 0.05, 0.95);
+    st.roi.y = clamp((ev.clientY - r.top) / r.height, 0.05, 0.95);
+  });
+  $('rpmRange').addEventListener('input', function () { setRpm(parseFloat(this.value)); });
+  $('rpmNum').addEventListener('input', function () { var v = parseFloat(this.value); if (isFinite(v) && v >= MIN_RPM) setRpm(v); });
+  $('rpmNum').addEventListener('change', function () { $('rpmNum').value = st.rpm; });
+  Array.prototype.forEach.call(document.querySelectorAll('.fine .btn'), function (b) {
+    b.addEventListener('click', function () { setRpm(st.rpm + parseFloat(b.getAttribute('data-d'))); });
+  });
+  $('dim').addEventListener('change', function () { st.dim = this.checked; sset('rpmDim', st.dim); });
+  $('duty').addEventListener('change', function () { st.duty = DUTY[this.value] || DUTY.normal; sset('rpmDuty', this.value); });
+  $('short').addEventListener('change', function () { sset('rpmShort', this.checked); applyExposure(); });
+  $('diam').addEventListener('input', function () { sset('rpmDiam', this.value); results(); });
+  $('btnUse').addEventListener('click', function () {
+    // Mismo sitio donde la pantalla principal guarda las RPM manuales.
+    var ok = sset('rpm', String(Math.round(st.rpm))) && sset('rpmMode', 'manual');
+    if (!ok) { alert(T('No se pudo guardar el valor.')); return; }
+    location.href = 'index.html';
+  });
+  window.addEventListener('pagehide', stopAll);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && st.mode === 'cam') { stopAll(); setUi(); } });
+
+  // ---- Arranque
+  st.dim = sget('rpmDim', true); $('dim').checked = st.dim;
+  var dv = sget('rpmDuty', 'normal'); if (!DUTY[dv]) dv = 'normal'; $('duty').value = dv; st.duty = DUTY[dv];
+  $('short').checked = !!sget('rpmShort', false);
+  $('diam').value = sget('rpmDiam', '') || '';
+  setRpm(900); setUi();
+  setInterval(function () {
+    if (st.mode === 'off') return;
+    $('rate').textContent = T('Fotogramas usados: {0} de {1} por segundo', st.sel, st.tot);
+    st.sel = 0; st.tot = 0;
+  }, 1000);
+
+  if (window.__RPM_TEST__) window.__rpmTest = { isSel: isSel, makeClock: makeClock, analyze: analyze, DUTY: DUTY };
+})();
+</script>
+</body>
+</html>
