@@ -35,10 +35,25 @@
     snr: { BPFO: -99, BPFI: -99, BSF: -99, FTF: -99 },
     hoverX: null, specFrame: 0
   };
+  // Mejora 3: registro lento de la envolvente (200 muestras/s, ~20 s) para ver giros lentos (30-480 RPM),
+  // que el micrófono no oye como tono pero sí como golpeteo que sube y baja con cada vuelta.
+  const SLOW_FS = 200, SLOW_N = 4096;
+  const slow = { buf: new Float32Array(SLOW_N), w: 0, filled: 0, acc: 0, cnt: 0, prev: 0, hp: 0 };
+  function slowReset() { slow.buf.fill(0); slow.w = 0; slow.filled = 0; slow.acc = 0; slow.cnt = 0; slow.prev = 0; slow.hp = 0; }
+  function slowPush(a) {
+    const step = Math.max(1, Math.round(S.fs / SLOW_FS));
+    for (let i = 0; i < a.length; i++) {
+      // paso alto simple (quita zumbido grave) y valor absoluto = envolvente bruta
+      slow.hp = 0.995 * (slow.hp + a[i] - slow.prev); slow.prev = a[i];
+      slow.acc += Math.abs(slow.hp); slow.cnt++;
+      if (slow.cnt >= step) { slow.buf[slow.w] = slow.acc / slow.cnt; slow.w = (slow.w + 1) % SLOW_N; slow.filled = Math.min(SLOW_N, slow.filled + 1); slow.acc = 0; slow.cnt = 0; }
+    }
+  }
   const ringPush = a => {
     if (S.rec && S.rec.active) S.rec.onData(Float32Array.from(a));
     for (let i = 0; i < a.length; i++) { S.ring[S.w] = a[i]; S.w = (S.w + 1) % RING; }
     S.filled = Math.min(RING, S.filled + a.length);
+    slowPush(a);
   };
   const ringLast = n => {
     const out = new Float32Array(n);
@@ -96,6 +111,16 @@
   function currentRpm() {
     if (rpmMode() === 'manual') return +$('rpmManual').value || 0;
     return S.rpmAuto;
+  }
+  // Mejora 1: mínimo de casillas de la envolvente para poder medir una frecuencia de fallo.
+  const MIN_BINS = 4;
+  // Mejora 6: margen de búsqueda del pico según lo fiables que son las RPM.
+  //  manual (escritas o de la cámara): 2 % · auto seguro: 2,5 % · auto dudoso: hasta 4,5 %.
+  function faultTol() {
+    if (rpmMode() === 'manual') return 0.02;
+    const c = Math.max(0, Math.min(1, S.rpmConf || 0));
+    const t = 0.025 + (1 - c) * 0.02 + (S.rpmSrc === 'lento' ? 0.01 : 0);
+    return Math.min(0.045, t);
   }
   function faultHz() {
     const rpm = currentRpm(), o = orders(), f1 = rpm / 60, r = { '1X': f1 };
@@ -223,6 +248,7 @@
   function clearWater() { const c = cv.water; g2.water.fillStyle = '#000'; g2.water.fillRect(0, 0, c.width, c.height); S.spec = null; S.peakHold = null; S.env = null; S.yMaxS = undefined; S.rotHist = []; S.rpmAuto = 0; S.levelDb = -100; S.peakDb = -100; S.snr = { BPFO: -99, BPFI: -99, BSF: -99, FTF: -99 }; }
 
   function stopAll(keepUi) {
+    slowReset(); S.rotHist = []; S.rpmAuto = 0; S.rpmConf = 0; S.rpmSrc = ''; S.envAcc = null; S.envCount = 0;
     if (demo.timer) { clearInterval(demo.timer); demo.timer = null; }
     if (S.stream) S.stream.getTracks().forEach(t => t.stop());
     if (S.node) { try { S.node.disconnect(); } catch (e) {} if (S.node.port) S.node.port.onmessage = null; }
@@ -269,7 +295,15 @@
   function analyzeRotation() {
     if (rpmMode() !== 'auto' || S.filled < ROT_N) return;
     const x = ringLast(ROT_N), db = DSP.spectrumDb(x, ROT_N);
-    const r = DSP.detectRotation(db, S.fs, ROT_N, 8, 300);
+    let r = DSP.detectRotation(db, S.fs, ROT_N, 8, 300);
+    S.rpmSrc = 'tono';
+    // Mejora 3: si no hay tono de giro claro, se busca un giro lento (0,5-8 Hz = 30-480 RPM) en la envolvente lenta.
+    if (!(r.conf > 0.25 && r.hz > 0) && slow.filled >= 2048) {
+      const n = slow.filled >= SLOW_N ? SLOW_N : 2048, tmp = new Float32Array(n);
+      for (let i = 0; i < n; i++) tmp[i] = slow.buf[(slow.w - n + i + SLOW_N) % SLOW_N];
+      const rs = DSP.detectSlowRotation(tmp, SLOW_FS, 0.5, 8);
+      if (rs.conf > 0.35 && rs.hz > 0) { r = { hz: rs.hz, conf: rs.conf * 0.8 }; S.rpmSrc = 'lento'; }
+    }
     if (r.conf > 0.25 && r.hz > 0) {
       S.rotHist.push(r.hz); if (S.rotHist.length > 7) S.rotHist.shift();
       const s = S.rotHist.slice().sort((a, b) => a - b);
@@ -298,12 +332,28 @@
     if (band[0] >= band[1]) band = [500, 2000];
     const r = DSP.bandEnvelope(spec, ENV_N, S.fs, band[0], band[1]);
     S.kurt = r.kurt; S.bandUsed = band;
-    S.env = DSP.envelopeSpectrum(r.env, ENV_N);
+    // Mejora 5: promedio del espectro de la envolvente (media real las 5 primeras veces y luego
+    // media móvil). Un golpe periódico se suma y el ruido se cancela: más estable que suavizar el resultado.
+    const es = DSP.envelopeSpectrum(r.env, ENV_N), bkey = band.join(',');
+    if (!S.envAcc || S.envAcc.length !== es.length || S.envBand !== bkey) { S.envAcc = Float32Array.from(es); S.envBand = bkey; S.envCount = 1; }
+    else { const a = Math.max(0.2, 1 / (++S.envCount)); for (let k = 0; k < es.length; k++) S.envAcc[k] = S.envAcc[k] * (1 - a) + es[k] * a; }
+    S.env = S.envAcc;
     // puntuar fallos
-    const fh = faultHz(), sens = +$('sens').value;
+    const fh = faultHz(), sens = +$('sens').value, tol = faultTol();
+    // Mejora 1: una frecuencia por debajo de MIN_BINS casillas de la envolvente no se puede separar del fondo.
+    const bin = S.fs / ENV_N;
+    S.noMed = {}; FAULTS.forEach(f => { if (fh[f.key] && fh[f.key] < MIN_BINS * bin) S.noMed[f.key] = true; });
+    // Mejora 2: dos fallos en la misma frecuencia no se pueden distinguir (o las RPM / el modelo están mal).
+    S.collide = {};
+    FAULTS.forEach((a, i) => FAULTS.forEach((b, j) => {
+      if (j <= i || !fh[a.key] || !fh[b.key]) return;
+      if (Math.abs(fh[a.key] - fh[b.key]) <= Math.max(tol * Math.max(fh[a.key], fh[b.key]) * 2, 2 * bin)) {
+        (S.collide[a.key] = S.collide[a.key] || []).push(b.key); (S.collide[b.key] = S.collide[b.key] || []).push(a.key);
+      }
+    }));
     // 1ª pasada: puntuación libre. 2ª: se ignoran los armónicos que coinciden con los de otro fallo más fuerte.
     const first = {};
-    FAULTS.forEach(f => { first[f.key] = (fh[f.key] && fh[f.key] < S.fs / 2) ? DSP.faultScore(S.env, S.fs, ENV_N, fh[f.key], 0.025) : null; });
+    FAULTS.forEach(f => { first[f.key] = (fh[f.key] && fh[f.key] < S.fs / 2 && !S.noMed[f.key]) ? DSP.faultScore(S.env, S.fs, ENV_N, fh[f.key], tol) : null; });
     FAULTS.forEach(f => {
       if (!first[f.key]) { S.snr[f.key] = -99; return; }
       const skip = [];
@@ -311,9 +361,10 @@
         if (o.key === f.key || !first[o.key]) return;
         if (first[o.key].fund > first[f.key].fund + 6) for (let m = 1; m <= 4; m++) skip.push(fh[o.key] * m);
       });
-      const sc = skip.length ? DSP.faultScore(S.env, S.fs, ENV_N, fh[f.key], 0.025, skip) : first[f.key];
+      const sc = skip.length ? DSP.faultScore(S.env, S.fs, ENV_N, fh[f.key], tol, skip) : first[f.key];
       const v = Math.max(-5, sc.snr);
-      S.snr[f.key] = S.snr[f.key] < -50 ? v : S.snr[f.key] * 0.6 + v * 0.4;
+      // el espectro ya va promediado: aquí solo un suavizado ligero para que la barra no tiemble
+      S.snr[f.key] = S.snr[f.key] < -50 ? v : S.snr[f.key] * 0.3 + v * 0.7;
     });
     S.envFmax = Math.min(S.fs / 2, Math.max(300, Math.min(2500, (fh.BPFI || 100) * 3.3)));
     $('envInfo').textContent = T('banda {0}–{1} Hz · curtosis {2}', Math.round(band[0]), Math.round(band[1]), S.kurt.toFixed(1));
@@ -327,7 +378,14 @@
     if (!rpm) return { cls: '', t: T('Buscando giro'), s: T('Detectando RPM…') };
     let worst = null;
     FAULTS.forEach(f => { const v = S.snr[f.key]; if (v > -50 && (!worst || v > worst.v)) worst = { f, v }; });
-    if (!worst) return { cls: '', t: T('Calculando'), s: '' };
+    if (!worst) return S.noMed && Object.keys(S.noMed).length
+      ? { cls: 'warn', t: T('No medible'), s: T('Giro demasiado lento para este análisis: usa la cámara (Averiguar RPM)') }
+      : { cls: '', t: T('Calculando'), s: '' };
+    // Mejora 2: si el peor fallo coincide en frecuencia con otro, no se afirma «fallo»: se avisa.
+    if (worst.v >= sens * 0.75 && S.collide && S.collide[worst.f.key]) {
+      const otros = S.collide[worst.f.key].map(k => T(FAULTS.find(x => x.key === k).name)).join(', ');
+      return { cls: 'warn', t: T('Dudoso'), s: T('{0} coincide con {1}: revisa las RPM y el modelo', T(worst.f.name), otros) };
+    }
     if (worst.v >= sens) return { cls: 'bad', t: T('Fallo probable'), s: T(worst.f.name) + ' · +' + worst.v.toFixed(0) + ' dB' };
     if (worst.v >= sens * 0.75) return { cls: 'warn', t: T('Atención'), s: T(worst.f.name) + ' · +' + worst.v.toFixed(0) + ' dB' };
     return { cls: 'ok', t: T('Normal'), s: T('Sin firmas de fallo') };
@@ -545,18 +603,24 @@
     $('levelTxt').textContent = S.mode === 'off' ? '— dBFS' : T('{0} dBFS (pico {1})', S.levelDb.toFixed(0), S.peakDb.toFixed(0));
     $('noiseTxt').textContent = S.mode === 'off' ? T('ruido: —') : T('ruido: {0} dB', S.noiseDb.toFixed(0));
     $('clipWarn').classList.toggle('hidden', !(S.mode !== 'off' && S.peakDb > -1));
-    if (rpmMode() === 'auto') $('rpmHint').textContent = S.rpmAuto ? T('Auto: {0} RPM detectadas ({1} Hz).', Math.round(S.rpmAuto), (S.rpmAuto / 60).toFixed(1)) : T('Auto: buscando el tono de giro (1×) y sus armónicos…');
+    if (rpmMode() === 'auto') $('rpmHint').textContent = S.rpmAuto
+      ? T('Auto: {0} RPM detectadas ({1} Hz).', Math.round(S.rpmAuto), (S.rpmAuto / 60).toFixed(1)) + (S.rpmSrc === 'lento' ? ' ' + T('Giro lento: valor orientativo, confírmalo con la cámara.') : '')
+      : T('Auto: buscando el tono de giro (1×) y sus armónicos…');
     else $('rpmHint').textContent = T('Manual: usa las RPM que escribes.');
     // tabla
     const fh = faultHz(), sens = +$('sens').value, t = $('faultTable');
     if (!t.children.length) FAULTS.forEach(f => { const r = document.createElement('div'); r.className = 'frow'; r.id = 'fr_' + f.key; r.innerHTML = `<span><b style="color:${f.color}">●</b> ${T(f.name)}</span><span class="hz"></span><span class="bar"><i></i></span><span class="st"></span>`; t.appendChild(r); });
     FAULTS.forEach(f => {
       const r = $('fr_' + f.key), s = S.snr[f.key], ok = s > -50;
+      const noMed = S.noMed && S.noMed[f.key], dud = S.collide && S.collide[f.key];
       r.querySelector('.hz').textContent = fh[f.key] ? fh[f.key].toFixed(1) + ' Hz' : '—';
       const bar = r.querySelector('.bar i'); bar.style.width = ok ? Math.max(2, Math.min(100, s / (sens * 1.4) * 100)) + '%' : '0%';
-      const cls = !ok ? '' : s >= sens ? 'bad' : s >= sens * 0.75 ? 'warn' : 'ok';
+      let cls = !ok ? '' : s >= sens ? 'bad' : s >= sens * 0.75 ? 'warn' : 'ok';
+      if (dud && cls === 'bad') cls = 'warn';
       bar.style.background = cls === 'bad' ? 'var(--bad)' : cls === 'warn' ? 'var(--warn)' : 'var(--ok)';
-      const st = r.querySelector('.st'); st.className = 'st ' + cls; st.textContent = !ok ? '—' : cls === 'bad' ? T('FALLO') : cls === 'warn' ? T('Atención') : T('Normal');
+      const st = r.querySelector('.st'); st.className = 'st ' + (noMed ? 'warn' : cls);
+      st.textContent = noMed ? T('No medible') : !ok ? '—' : (dud && s >= sens * 0.75) ? T('Dudoso') : cls === 'bad' ? T('FALLO') : cls === 'warn' ? T('Atención') : T('Normal');
+      st.title = noMed ? T('Frecuencia demasiado baja: el análisis no distingue menos de {0} Hz', (MIN_BINS * S.fs / ENV_N).toFixed(1)) : dud ? T('Coincide con otro fallo: no se puede distinguir') : '';
     });
     buildLegend();
   }
@@ -618,5 +682,5 @@
   setInterval(updateUi, 200);
   requestAnimationFrame(frame);
   window.__rod = { S, DSP, startDemo, stopAll, currentRpm, verdict, orders };
-  window.RodApp = { T, LOC, LANG: window.I18N.lang, S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, currentRpm, rpmMode };
+  window.RodApp = { T, LOC, LANG: window.I18N.lang, S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, currentRpm, rpmMode, faultTol, MIN_BINS };
 })();

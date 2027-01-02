@@ -14,6 +14,49 @@
 
   const saveMachine = () => store.set('machine', machine);
   const saveRecs = () => store.set('recs', recs.slice(-20));
+  // Mejora 4: medida «sana» de referencia por rodamiento · Mejora 9: historial de mediciones
+  let bases = store.get('bases', {});   // clave -> { ts, rpm, snr: { BPFO: dB, ... } }
+  let hist = store.get('hist', []);     // [{ ts, key, name, model, rpm, snr, state }]
+  const saveBases = () => store.set('bases', bases);
+  const saveHist = () => store.set('hist', hist.slice(-300));
+  const bKey = (mName, rb) => mName + '#' + rb.i + '#' + rb.model;
+  const ORD = { ok: 0, warn: 1, bad: 2 };
+  function pointBearings(rec) { return rec.point >= 0 ? rec.results.filter(rb => rb.i === rec.point) : rec.results; }
+  function applyBase(rec) {
+    pointBearings(rec).forEach(rb => {
+      const b = bases[bKey(rec.machine, rb)]; if (!b) return;
+      let up = 0;
+      rb.faults.forEach(f => {
+        if (f.noMed || f.snr <= -50 || b.snr[f.key] === undefined) return;
+        f.delta = f.snr - b.snr[f.key];
+        if (f.delta >= 10 && f.snr >= rec.sens * 0.75 && !(f.same && f.same.length)) f.state = 'bad';
+        else if (f.delta >= 6 && f.state === 'ok') f.state = 'warn';
+        if (f.delta > up) up = f.delta;
+      });
+      rb.baseTs = b.ts;
+      if (up >= 6) rb.notes.push({ t: T('Ha subido {0} dB desde la medida sana del {1}.', up.toFixed(0), new Date(b.ts).toLocaleDateString(LOC)), d: up < 10 });
+      rb.state = rb.faults.reduce((s, f) => ORD[f.state] > ORD[s] ? f.state : s, 'ok');
+    });
+    let w = rec.results.reduce((s, r) => ORD[r.state] > ORD[s] ? r.state : s, 'ok');
+    if (rec.explore && ORD[rec.explore.state] > ORD[w]) w = rec.explore.state;
+    rec.worst = w;
+    rec.up = Math.max(0, ...pointBearings(rec).map(rb => Math.max(0, ...rb.faults.map(f => f.delta || 0))));
+  }
+  function addHist(rec) {
+    pointBearings(rec).forEach(rb => {
+      const snr = {}; rb.faults.forEach(f => { snr[f.key] = f.noMed || f.snr <= -50 ? null : +f.snr.toFixed(1); });
+      hist.push({ ts: rec.ts, key: bKey(rec.machine, rb), name: rb.name, model: rb.model, rpm: Math.round(rec.rpm), snr, state: rb.state });
+    });
+    saveHist();
+  }
+  function setBase(rec) {
+    pointBearings(rec).forEach(rb => {
+      const snr = {}; rb.faults.forEach(f => { if (!f.noMed && f.snr > -50) snr[f.key] = f.snr; });
+      bases[bKey(rec.machine, rb)] = { ts: rec.ts, rpm: rec.rpm, snr };
+    });
+    saveBases();
+  }
+  const hasBase = rec => pointBearings(rec).some(rb => bases[bKey(rec.machine, rb)]);
   const sens = () => +$('sens').value;
 
   // ---------- Máquina ----------
@@ -79,6 +122,7 @@
     try {
       const manual = +$('recRpm').value || 0;
       const rec = await analyze(x, fs, { point, manual, onProgress: p => setMsg(T('Analizando lo grabado… {0} %', Math.round(p * 100))) });
+      applyBase(rec); addHist(rec);
       recs.push(rec); audio[rec.id] = x;
       Object.keys(audio).slice(0, Math.max(0, Object.keys(audio).length - MAX_AUDIO_KEEP)).forEach(k => delete audio[k]);
       saveRecs(); renderRecs(); showExplore(rec);
@@ -158,6 +202,20 @@
 
   // ---------- Análisis de lo grabado ----------
   const tick0 = () => new Promise(r => setTimeout(r, 0));
+  // Mejora 3: envolvente lenta (200 muestras/s) de la grabación y búsqueda del giro entre 0,5 y 8 Hz.
+  function slowRotation(x, fs) {
+    const SFS = 200, step = Math.max(1, Math.round(fs / SFS)), len = Math.floor(x.length / step);
+    if (len < 1024) return null;
+    const e = new Float32Array(len); let hp = 0, prev = 0;
+    for (let j = 0; j < len; j++) {
+      let acc = 0;
+      for (let i = j * step; i < (j + 1) * step; i++) { hp = 0.995 * (hp + x[i] - prev); prev = x[i]; acc += Math.abs(hp); }
+      e[j] = acc / step;
+    }
+    const r = DSP.detectSlowRotation(e, SFS, 0.5, 8);
+    return r.hz > 0 && r.conf > 0.35 ? { hz: r.hz, conf: r.conf * 0.8 } : null;
+  }
+
   async function analyze(x, fs, opt) {
     const n = ENV_N, hop = n / 2;
     const nw = Math.max(1, Math.floor((x.length - n) / hop) + 1);
@@ -177,8 +235,15 @@
         const r = DSP.detectRotation(avg, fs, m, 8, 300);
         if (r.hz > 0 && r.conf > 0.2) { rpm = r.hz * 60; rpmSrc = 'auto'; rpmConf = r.conf; }
       }
+      // Mejora 3: giro lento (30-480 RPM) buscado en la envolvente de toda la grabación
+      if (!rpm) { const sr = slowRotation(x, fs); if (sr) { rpm = sr.hz * 60; rpmSrc = 'lento'; rpmConf = sr.conf; } }
       if (!rpm) { const live = A.currentRpm(); if (live) { rpm = live; rpmSrc = 'en vivo'; rpmConf = 0.5; } }
     }
+    // Mejora 6: margen de búsqueda según lo fiables que son las RPM
+    const tol = rpmSrc === 'manual' ? 0.02
+      : Math.min(0.045, 0.025 + (1 - Math.max(0, Math.min(1, rpmConf))) * 0.02 + (rpmSrc === 'lento' ? 0.01 : 0));
+    // Mejora 1: por debajo de esta frecuencia el análisis no separa el fallo del fondo
+    const minHz = (A.MIN_BINS || 4) * fs / n;
     // 2) banda de envolvente (la más impulsiva)
     const lb = $('band').value; let band;
     if (lb !== 'auto') band = lb.split(',').map(Number);
@@ -199,7 +264,7 @@
       const o = (DB[b.model] || {}).frequencies || { BPFO: 3, BPFI: 5, BSF: 2, FTF: 0.4 };
       const f1 = rpm ? rpm / 60 * b.ratio : 0;
       return { i, name: b.name, model: b.model, modelName: (DB[b.model] || {}).name || b.model, quality: (DB[b.model] || {}).dataQuality || 'approx', ratio: b.ratio, f1,
-        faults: FAULTS.map(f => ({ key: f.key, name: f.name, hz: (o[f.key] || 0) * f1, sum: 0, hit: 0 })) };
+        faults: FAULTS.map(f => { const hz = (o[f.key] || 0) * f1; return { key: f.key, name: f.name, hz, sum: 0, hit: 0, noMed: hz > 0 && hz < minHz }; }) };
     });
     const warn = sens() * 0.75;
     // 4) ventanas
@@ -210,8 +275,8 @@
       const es = DSP.envelopeSpectrum(r.env, n);
       for (let k = 0; k < es.length; k++) avgEnv[k] += es[k];
       if (rpm) bear.forEach(b => b.faults.forEach(f => {
-        if (!f.hz || f.hz > fs / 2) return;
-        const sc = DSP.faultScore(es, fs, n, f.hz, 0.025); const v = Math.max(-5, sc.snr);
+        if (!f.hz || f.hz > fs / 2 || f.noMed) return;
+        const sc = DSP.faultScore(es, fs, n, f.hz, tol); const v = Math.max(-5, sc.snr);
         f.sum += v; if (v >= warn) f.hit++;
       }));
       if (w % 2 === 1) { opt.onProgress((w + 1) / nw); await tick0(); }
@@ -222,21 +287,32 @@
     // 5) resultados por rodamiento sobre el espectro promedio (con reparto de armónicos coincidentes)
     const results = bear.map(b => ({ i: b.i, name: b.name, model: b.model, modelName: b.modelName, quality: b.quality, ratio: b.ratio, faults: [], state: 'ok', notes: [] }));
     if (rpm) {
-      const first = bear.map(b => b.faults.map(f => (f.hz && f.hz < fs / 2) ? DSP.faultScore(envAvg, fs, n, f.hz, 0.025) : null));
+      const first = bear.map(b => b.faults.map(f => (f.hz && f.hz < fs / 2 && !f.noMed) ? DSP.faultScore(envAvg, fs, n, f.hz, tol) : null));
       bear.forEach((b, bi) => {
         b.faults.forEach((f, fi) => {
           const me = first[bi][fi]; let sc = me;
           if (me) {
             const skip = [];
             b.faults.forEach((o, oi) => { if (oi !== fi && first[bi][oi] && first[bi][oi].fund > me.fund + 6) for (let m = 1; m <= 4; m++) skip.push(o.hz * m); });
-            if (skip.length) sc = DSP.faultScore(envAvg, fs, n, f.hz, 0.025, skip);
+            if (skip.length) sc = DSP.faultScore(envAvg, fs, n, f.hz, tol, skip);
           }
           const snr = sc ? Math.max(-5, sc.snr) : -99, pers = f.hit / nw;
           let st = 'ok';
           if (snr >= sens() && pers >= 0.5) st = 'bad'; else if (snr >= warn) st = 'warn';
-          results[bi].faults.push({ key: f.key, name: f.name, hz: f.hz, snr, pers, state: st, ambig: [] });
+          results[bi].faults.push({ key: f.key, name: f.name, hz: f.hz, snr, pers, state: st, ambig: [], noMed: !!f.noMed });
         });
       });
+      // Mejora 2: dentro del mismo rodamiento, dos fallos con la misma frecuencia no se pueden distinguir
+      const binHz0 = fs / n;
+      results.forEach(rb => rb.faults.forEach((f, i) => rb.faults.forEach((g, j) => {
+        if (j <= i || !f.hz || !g.hz) return;
+        if (Math.abs(f.hz - g.hz) <= Math.max(2 * tol * Math.max(f.hz, g.hz), 2 * binHz0)) {
+          f.same = (f.same || []).concat(g.key); g.same = (g.same || []).concat(f.key);
+          const tf = T(g.name), tg = T(f.name);
+          if (!f.ambig.includes(tf)) f.ambig.push(tf); if (!g.ambig.includes(tg)) g.ambig.push(tg);
+          if (f.state === 'bad') f.state = 'warn'; if (g.state === 'bad') g.state = 'warn';
+        }
+      })));
       // ambigüedad entre rodamientos / con el giro
       results.forEach((rb, bi) => rb.faults.forEach(f => {
         if (f.state === 'ok' || !f.hz) return;
@@ -259,8 +335,13 @@
           if (worst.pers < 0.5) rb.notes.push({ t: T('Señal intermitente: aparece en menos de la mitad de la grabación.') });
         }
         if (rb.quality !== 'ref') rb.notes.push({ t: T('Geometría del modelo estimada: confirma las frecuencias con la ficha del fabricante.') });
+        // Mejora 1 y 2: avisos claros
+        const nm = rb.faults.filter(f => f.noMed).map(f => T(f.name));
+        if (nm.length) rb.notes.push({ t: T('No medible: {0}. Con este giro la frecuencia es menor de {1} Hz y el análisis no la separa del fondo.', nm.join(', '), minHz.toFixed(1)), d: true });
+        if (rb.faults.some(f => f.same && f.same.length)) rb.notes.push({ t: T('Dos tipos de fallo caen en la misma frecuencia: no se pueden distinguir. Revisa las RPM y el modelo del rodamiento.'), d: true });
       });
     }
+    if (rpmSrc === 'lento') results.forEach(rb => rb.notes.push({ t: T('Giro lento detectado en la envolvente: valor orientativo, confírmalo con la cámara (Averiguar RPM).') }));
     // 6) curva de envolvente para el informe (máx. 480 puntos)
     const binHz = fs / n, fmaxEnv = Math.min(2500, Math.max(300, 3.3 * Math.max(0, ...bear.map(b => b.faults[1].hz))), fs / 2);
     const kmax = Math.floor(fmaxEnv / binHz), pts = 480, plot = [];
@@ -286,15 +367,24 @@
     recs.forEach((r, i) => {
       const d = document.createElement('div'); d.className = 'rrow';
       const t = new Date(r.ts).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
-      d.innerHTML = `<span><b>${esc(pointName(r))}</b> · ${r.duration} s · ${Math.round(r.rpm)} RPM · ${t}${r.mode === 'demo' ? ' · ' + T('demo') : ''}</span>
+      const up = r.up >= 1 ? ' · ' + T('↑ +{0} dB desde la sana', r.up.toFixed(0)) : '';
+      d.innerHTML = `<span><b>${esc(pointName(r))}</b> · ${r.duration} s · ${Math.round(r.rpm)} RPM · ${t}${r.mode === 'demo' ? ' · ' + T('demo') : ''}${up}</span>
         <span class="chip ${r.worst}">${STX[r.worst]}</span>
+        <button data-base="${i}" title="${esc(T('Guardar esta medición como referencia de rodamiento sano'))}">${hasBase(r) ? T('Sana ✔') : T('Marcar sana')}</button>
         <button data-wav="${i}" ${audio[r.id] ? '' : 'disabled title="' + esc(T('El audio solo se guarda mientras la página está abierta')) + '"'}>WAV</button>
         <button data-rm="${i}" title="Borrar">✕</button>`;
       l.appendChild(d);
     });
   }
   $('recList').addEventListener('click', e => {
-    const w = e.target.dataset.wav, rm = e.target.dataset.rm;
+    const w = e.target.dataset.wav, rm = e.target.dataset.rm, bs = e.target.dataset.base;
+    if (bs !== undefined) {
+      const r = recs[+bs];
+      if (r.mode === 'demo') { setMsg(T('Una medición de la demo no sirve como referencia.')); return; }
+      if (r.worst === 'bad' && !confirm(T('Esta medición da «Fallo probable». ¿Guardarla igualmente como sana?'))) return;
+      setBase(r); renderRecs(); setMsg(T('Guardada como medida sana: {0}. Las próximas mediciones de ese punto se comparan con ella.', pointName(r)));
+      return;
+    }
     if (w !== undefined) { const r = recs[+w]; if (audio[r.id]) download(`grabacion_${r.id}.wav`, wav(audio[r.id], r.fs), 'audio/wav'); }
     if (rm !== undefined) { const r = recs.splice(+rm, 1)[0]; delete audio[r.id]; saveRecs(); renderRecs(); }
   });
@@ -403,10 +493,26 @@ ${r.explore ? '<div class="note"><b>' + esc(T('Análisis sin conocer el rodamien
 <table><tr><th>${esc(T('Rodamiento'))}</th><th>${esc(T('Fallo'))}</th><th>${esc(T('Frecuencia'))}</th><th>${esc(T('Señal sobre ruido'))}</th><th>${esc(T('Presencia'))}</th><th>${esc(T('Estado'))}</th></tr>`);
       r.results.forEach(rb => rb.faults.forEach(f => {
         if (f.snr < -50) return;
-        h.push(`<tr><td>${esc(rb.name)}</td><td>${esc(T(f.name))}</td><td>${f.hz.toFixed(1)} Hz</td><td>${f.snr.toFixed(0)} dB</td><td>${f.state === 'ok' ? '—' : Math.round(f.pers * 100) + ' %'}</td><td style="color:${COL[f.state]};font-weight:700">${LBL[f.state]}${f.ambig.length ? ' (' + esc(T('dudoso: {0}', f.ambig.join(', '))) + ')' : ''}</td></tr>`);
+        h.push(`<tr><td>${esc(rb.name)}</td><td>${esc(T(f.name))}</td><td>${f.hz.toFixed(1)} Hz</td><td>${f.noMed || f.snr <= -50 ? '—' : f.snr.toFixed(0) + ' dB' + (f.delta != null ? ` (${f.delta >= 0 ? '+' : ''}${f.delta.toFixed(0)} ${esc(T('vs sana'))})` : '')}</td><td>${f.state === 'ok' ? '—' : Math.round(f.pers * 100) + ' %'}</td><td style="color:${COL[f.state]};font-weight:700">${f.noMed ? esc(T('No medible')) : LBL[f.state]}${f.ambig.length ? ' (' + esc(T('dudoso: {0}', f.ambig.join(', '))) + ')' : ''}</td></tr>`);
       }));
       h.push('</table></div>');
     });
+    // Mejora 9: historial (tendencia) de cada rodamiento de esta máquina
+    const mine = hist.filter(e => e.key.indexOf(machine.name + '#') === 0);
+    if (mine.length) {
+      h.push(`<h2>${esc(T('Historial por rodamiento'))}</h2>`);
+      const keys = [...new Set(mine.map(e => e.key))];
+      keys.forEach(k => {
+        const rows = mine.filter(e => e.key === k).slice(-12), b = bases[k];
+        h.push(`<h3>${esc(rows[rows.length - 1].name)} · ${esc(rows[rows.length - 1].model)}${b ? ' · ' + esc(T('sana del {0}', new Date(b.ts).toLocaleDateString(LOC))) : ''}</h3>`);
+        h.push(`<table><tr><th>${esc(T('Fecha'))}</th><th>RPM</th>${FAULTS.map(f => `<th>${esc(T(f.name))}</th>`).join('')}<th>${esc(T('Estado'))}</th></tr>`);
+        rows.forEach(e => h.push(`<tr><td>${new Date(e.ts).toLocaleString(LOC)}</td><td>${e.rpm}</td>${FAULTS.map(f => {
+          const v = e.snr[f.key], d = b && v != null && b.snr[f.key] !== undefined ? v - b.snr[f.key] : null;
+          return `<td>${v == null ? '—' : v.toFixed(0) + ' dB' + (d != null ? ` (${d >= 0 ? '+' : ''}${d.toFixed(0)})` : '')}</td>`;
+        }).join('')}<td>${esc(STX[e.state] || e.state)}</td></tr>`));
+        h.push('</table>');
+      });
+    }
     h.push(`<h2>${esc(T('Cómo leer este informe'))}</h2>
 <ul><li><b>${esc(T('Señal sobre ruido'))}</b>: ${esc(T('cuánto sobresale la frecuencia del fallo respecto al ruido de alrededor en el espectro de la envolvente.'))}</li>
 <li><b>${esc(T('Presencia'))}</b>: ${esc(T('porcentaje de la grabación en que aparece. Un fallo real suele estar casi siempre.'))}</li>

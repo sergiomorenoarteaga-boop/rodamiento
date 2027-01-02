@@ -172,6 +172,50 @@
     return res;
   }
 
-  const api = { fft, hann, spectrumDb, fullFft, bandEnvelope, envelopeSpectrum, detectRotation, faultScore, kurtosis };
+  // Mejora 3: giro lento (p. ej. 30-480 RPM) a partir de una envolvente lenta e (muestreada a efs Hz).
+  // Busca un «peine» de armónicos f, 2f, 3f... que sobresalgan del fondo (mediana). Devuelve {hz, conf}.
+  function detectSlowRotation(e, efs, fmin, fmax) {
+    let n = 1; while (n * 2 <= e.length) n *= 2;
+    if (n < 1024) return { hz: 0, conf: 0 };
+    const off = e.length - n, re = new Float64Array(n), im = new Float64Array(n), w = hann(n);
+    let m = 0; for (let i = 0; i < n; i++) m += e[off + i]; m /= n;
+    for (let i = 0; i < n; i++) re[i] = (e[off + i] - m) * w[i];
+    fft(re, im, false);
+    const A = new Float64Array(n / 2); for (let k = 0; k < n / 2; k++) A[k] = Math.hypot(re[k], im[k]);
+    const bin = efs / n, H = 6;
+    const k0 = Math.max(3, Math.ceil(fmin / bin)), k1 = Math.min(Math.floor(fmax / bin), Math.floor((n / 2 - 3) / H));
+    if (k1 <= k0) return { hz: 0, conf: 0 };
+    // fondo: mediana del espectro en la zona de búsqueda (los picos apenas la mueven)
+    const zone = Array.prototype.slice.call(A, k0, Math.min(n / 2 - 2, k1 * H + 2)).sort((a, b) => a - b);
+    const floor = zone[zone.length >> 1] + 1e-12;
+    const pk = k => Math.max(A[k - 1], A[k], A[k + 1]);
+    const sc = new Float64Array(k1 + 1), cnt = new Uint8Array(k1 + 1);
+    let best = 0;
+    for (let k = k0; k <= k1; k++) {
+      let s = 0, c3 = 0, c6 = 0, r1 = 0;
+      for (let h = 1; h <= H; h++) { const r = pk(Math.round(k * h)) / floor; if (h === 1) r1 = r; if (r > 3) { c3++; s += Math.min(r, 30); } if (r > 6) c6++; }
+      cnt[k] = c3;
+      // vale con 3 armónicos claros, o con 2 muy claros (un ruido de fondo casi nunca pasa de 6 veces la mediana),
+      // y siempre que la propia frecuencia de giro (1×) sobresalga: así f/2 no se cuela como giro
+      sc[k] = r1 > 3 && (c3 >= 3 || c6 >= 2) ? s : 0;
+      if (sc[k] > best) best = sc[k];
+    }
+    if (!best) return { hz: 0, conf: 0 };
+    // preferir la fundamental: el giro real es el candidato MÁS BAJO que puntúa casi como el mejor
+    // (2f, 3f... también «aciertan» muchos armónicos de f; f/2 solo acierta la mitad)
+    let bk = 0;
+    for (let k = k0; k <= k1; k++) if (sc[k] >= best * 0.75) { bk = k; break; }
+    best = sc[bk];
+    // el mejor candidato que no guarde una relación sencilla (p/q) con el elegido
+    let second = 0;
+    const related = q => { for (let den = 1; den <= 4; den++) for (let num = 1; num <= 12; num++) if (Math.abs(q - num / den) < 0.02) return true; return false; };
+    for (let k = k0; k <= k1; k++) if (Math.abs(k - bk) > 2 && !related(k / bk) && sc[k] > second) second = sc[k];
+    const a = A[bk - 1], b = A[bk], c2 = A[bk + 1], den = a - 2 * b + c2;
+    const d = den !== 0 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c2) / den)) : 0;
+    const conf = Math.max(0, Math.min(1, (1 - second / best) * Math.min(1, cnt[bk] / H + 0.2)));
+    return { hz: (bk + d) * bin, conf };
+  }
+
+  const api = { fft, hann, spectrumDb, fullFft, bandEnvelope, envelopeSpectrum, detectRotation, detectSlowRotation, faultScore, kurtosis };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DSP = api;
 })(typeof self !== 'undefined' ? self : this);
