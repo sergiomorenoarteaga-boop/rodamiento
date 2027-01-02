@@ -260,10 +260,22 @@
   const D = { en: {}, it: {}, de: {}, fr: {}, pt: {} };
   R.forEach(r => { ['en', 'it', 'de', 'fr', 'pt'].forEach(l => { D[l][r[0]] = r[IDX[l]]; }); });
 
-  let lang = 'en';
-  try { lang = localStorage.getItem('rod.lang') || ''; } catch (e) {}
-  if (lang) { try { lang = JSON.parse(lang); } catch (e) {} }
-  if (!LANGS[lang]) lang = 'en'; // default: English
+  // 1) Manda el idioma guardado (setLang lo guarda con JSON, con comillas; se acepta con o sin ellas).
+  // 2) Si no hay, las dos primeras letras del idioma del móvil (es / en).
+  // 3) Si tampoco, inglés.
+  const dos = v => String(v || '').trim().replace(/^"+|"+$/g, '').toLowerCase().slice(0, 2);
+  let lang = '';
+  try {
+    const raw = localStorage.getItem('rod.lang');
+    if (raw) { try { lang = JSON.parse(raw); } catch (e) { lang = raw; } }
+  } catch (e) {}
+  lang = dos(lang);
+  if (!LANGS[lang]) {
+    let nav = '';
+    try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+    nav = dos(nav);
+    lang = LANGS[nav] ? nav : 'en';
+  }
   const missing = new Set();
   function T(s, ...args) {
     let r = s;
@@ -278,6 +290,8 @@
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(n => {
       if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) return;
+      // Los nombres de idioma del selector son fijos: no se traducen.
+      if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[translate="no"]')) return;
       const raw = n.nodeValue, tr = raw.trim(); if (!tr) return;
       const out = T(tr); if (out !== tr) n.nodeValue = raw.replace(tr, out);
     });
