@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   const A = window.RodApp; if (!A) return;
-  const { S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store } = A;
+  const { S, DSP, DB, FAULTS, ENV_N, ROT_N, BANDS, store, T, LOC } = A;
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MAX_AUDIO_KEEP = 3;
 
-  let machine = store.get('machine', { name: 'Mi máquina', bearings: [{ name: 'Rodamiento 1', model: '6205', ratio: 1 }] });
+  let machine = store.get('machine', { name: T('Mi máquina'), bearings: [{ name: T('Rodamiento {0}', 1), model: '6205', ratio: 1 }] });
   let recs = store.get('recs', []);
   const audio = {};             // id -> Float32Array (solo en memoria)
   let busy = false;
@@ -25,14 +25,14 @@
     const l = $('mList'); l.innerHTML = '';
     machine.bearings.forEach((b, i) => {
       const r = document.createElement('div'); r.className = 'mrow';
-      r.innerHTML = `<input data-i="${i}" data-k="name" value="${esc(b.name)}" placeholder="Nombre (ej. Motor lado acople)">
-        <button class="x" data-del="${i}" title="Quitar">✕</button>
+      r.innerHTML = `<input data-i="${i}" data-k="name" value="${esc(b.name)}" placeholder="${esc(T('Nombre (ej. Motor lado acople)'))}">
+        <button class="x" data-del="${i}" title="${esc(T('Quitar'))}">✕</button>
         <div class="two"><select data-i="${i}" data-k="model">${modelOptions(b.model)}</select>
-        <input data-i="${i}" data-k="ratio" type="number" step="0.01" min="0.05" value="${b.ratio}" title="Relación de velocidad"></div>`;
+        <input data-i="${i}" data-k="ratio" type="number" step="0.01" min="0.05" value="${b.ratio}" title="${esc(T('Relación de velocidad'))}"></div>`;
       l.appendChild(r);
     });
     const p = $('recPoint'); const cur = p.value;
-    p.innerHTML = machine.bearings.map((b, i) => `<option value="${i}">${esc(b.name)} (${esc(DB[b.model] ? DB[b.model].name : b.model)})</option>`).join('') + '<option value="-1">Toda la máquina (sin punto concreto)</option>';
+    p.innerHTML = machine.bearings.map((b, i) => `<option value="${i}">${esc(b.name)} (${esc(DB[b.model] ? DB[b.model].name : b.model)})</option>`).join('') + '<option value="-1">' + T('Toda la máquina (sin punto concreto)') + '</option>';
     if ([...p.options].some(o => o.value === cur)) p.value = cur;
   }
   $('mName').addEventListener('input', () => { machine.name = $('mName').value; saveMachine(); });
@@ -47,18 +47,18 @@
     machine.bearings.splice(+d, 1); saveMachine(); renderMachine();
   });
   $('mAdd').addEventListener('click', () => {
-    machine.bearings.push({ name: 'Rodamiento ' + (machine.bearings.length + 1), model: '6205', ratio: 1 }); saveMachine(); renderMachine();
+    machine.bearings.push({ name: T('Rodamiento {0}', machine.bearings.length + 1), model: '6205', ratio: 1 }); saveMachine(); renderMachine();
   });
   function renderPoints() {
-    $('recPoint').innerHTML = machine.bearings.map((b, i) => `<option value="${i}">${esc(b.name)} (${esc(DB[b.model] ? DB[b.model].name : b.model)})</option>`).join('') + '<option value="-1">Toda la máquina (sin punto concreto)</option>';
+    $('recPoint').innerHTML = machine.bearings.map((b, i) => `<option value="${i}">${esc(b.name)} (${esc(DB[b.model] ? DB[b.model].name : b.model)})</option>`).join('') + '<option value="-1">' + T('Toda la máquina (sin punto concreto)') + '</option>';
   }
 
   // ---------- Grabación ----------
   function setMsg(t) { $('recMsg').textContent = t; }
   async function record() {
     if (busy) return;
-    if (S.mode === 'off') { setMsg('Primero inicia el micrófono (🎤 Iniciar) o la Demo.'); return; }
-    if (S.filled < 4096) { setMsg('Espera un segundo: el micrófono aún no envía datos.'); return; }
+    if (S.mode === 'off') { setMsg(T('Primero inicia el micrófono (🎤 Iniciar) o la Demo.')); return; }
+    if (S.filled < 4096) { setMsg(T('Espera un segundo: el micrófono aún no envía datos.')); return; }
     busy = true; $('btnRec').disabled = true;
     const dur = +$('recDur').value, fs = S.fs, target = Math.round(dur * fs);
     const chunks = []; let n = 0;
@@ -67,25 +67,93 @@
     const done = new Promise(res => {
       S.rec = { active: true, onData(c) { chunks.push(c); n += c.length; if (n >= target) { S.rec.active = false; res(); } } };
     });
-    setMsg(`Grabando ${dur} s… mantén el micrófono quieto en el punto elegido.`);
+    setMsg(T('Grabando {0} s… mantén el micrófono quieto en el punto elegido.', dur));
     const tick = setInterval(() => { $('recBar').style.width = Math.min(100, n / target * 100) + '%'; }, 150);
     const guard = new Promise(res => setTimeout(res, (dur + 8) * 1000));
     await Promise.race([done, guard]);
     clearInterval(tick); const wasActive = S.rec && S.rec.active; S.rec = null;
-    if (n < Math.min(target, fs * 8)) { setMsg('La grabación se cortó (no llegaron datos). Revisa el micrófono.'); finish(); return; }
+    if (n < Math.min(target, fs * 8)) { setMsg(T('La grabación se cortó (no llegaron datos). Revisa el micrófono.')); finish(); return; }
     const x = new Float32Array(Math.min(n, target)); let o = 0;
     for (const c of chunks) { const m = Math.min(c.length, x.length - o); if (m <= 0) break; x.set(c.subarray(0, m), o); o += m; }
     $('recBar').style.width = '100%';
     try {
       const manual = +$('recRpm').value || 0;
-      const rec = await analyze(x, fs, { point, manual, onProgress: p => setMsg(`Analizando lo grabado… ${Math.round(p * 100)} %`) });
+      const rec = await analyze(x, fs, { point, manual, onProgress: p => setMsg(T('Analizando lo grabado… {0} %', Math.round(p * 100))) });
       recs.push(rec); audio[rec.id] = x;
       Object.keys(audio).slice(0, Math.max(0, Object.keys(audio).length - MAX_AUDIO_KEEP)).forEach(k => delete audio[k]);
-      saveRecs(); renderRecs();
-      setMsg('Listo. Puedes grabar otro punto o abrir el informe.');
-    } catch (e) { console.error(e); setMsg('Error al analizar: ' + e.message); }
+      saveRecs(); renderRecs(); showExplore(rec);
+      setMsg(T('Listo. Puedes grabar otro punto o abrir el informe.'));
+    } catch (e) { console.error(e); setMsg(T('Error al analizar: {0}', e.message)); }
     finish();
     function finish() { busy = false; $('btnRec').disabled = false; setTimeout(() => { $('recBarWrap').style.display = 'none'; }, 800); }
+  }
+
+
+  // ---------- Exploración: máquina sin datos de rodamientos ----------
+  // Busca golpes periódicos en la envolvente promedio, sin saber qué rodamiento hay.
+  function noiseAt(env, k, bins) {
+    const v = []; for (let j = k - 40; j <= k + 40; j++) { if (j < 2 || j >= env.length || Math.abs(j - k) <= bins + 2) continue; v.push(env[j]); }
+    v.sort((a, b) => a - b); return (v[v.length >> 1] || 1e-12) + 1e-12;
+  }
+  function peakSnr(env, fs, n, f, tol) {
+    const bin = fs / n, kc = f / bin, w = Math.max(2, Math.ceil(f * tol / bin));
+    let pk = 0, pkK = Math.round(kc);
+    for (let k = Math.max(2, Math.round(kc) - w); k <= Math.min(env.length - 2, Math.round(kc) + w); k++) if (env[k] > pk) { pk = env[k]; pkK = k; }
+    return { snr: 20 * Math.log10((pk + 1e-12) / noiseAt(env, pkK, w)), hz: pkK * bin };
+  }
+  function explore(env, fs, n, rpm, kurt) {
+    const bin = fs / n, f1 = rpm ? rpm / 60 : 0, kmax = Math.min(env.length - 3, Math.floor(Math.min(1200, fs / 2 - 300) / bin));
+    const warn = sens() * 0.75;
+    let best = null, rotation = false;
+    const near = (a, b, t) => Math.abs(a - b) <= t * Math.max(a, b);
+    for (let k = Math.ceil(5 / bin); k <= Math.min(kmax, Math.floor(600 / bin)); k++) {
+      if (!(env[k] > env[k - 1] && env[k] >= env[k + 1])) continue;
+      const f = k * bin, p = peakSnr(env, fs, n, f, 0.02); if (p.snr < 8) continue;
+      if (f1) { const m = Math.round(f / f1); if (m >= 1 && m <= 6 && near(f, m * f1, 0.03)) { rotation = true; continue; } }
+      let hs = [p.snr], h = 0;
+      for (let m = 2; m <= 4; m++) { if (f * m > kmax * bin) break; const q = peakSnr(env, fs, n, f * m, 0.02); if (q.snr >= 6) { h++; hs.push(q.snr); } }
+      const score = hs.reduce((a, b) => a + b, 0) + h * 4;
+      if (h >= 1 && (!best || score > best.score)) best = { f: p.hz, snr: p.snr, h, score };
+    }
+    const out = { kurt, rotation, family: null, side: false, cand: {}, rpm };
+    if (best) {
+      out.family = best;
+      if (f1) {
+        const a = peakSnr(env, fs, n, best.f - f1, 0.03), b = peakSnr(env, fs, n, best.f + f1, 0.03);
+        out.side = a.snr >= 6 && b.snr >= 6;
+        const r = best.f / f1; best.ratio = r;
+        FAULTS.forEach(ft => {
+          const list = [];
+          Object.keys(DB).forEach(k => {
+            const o = DB[k].frequencies[ft.key]; if (!o) return;
+            const dd = Math.min(Math.abs(o - r), ft.key === 'BSF' ? Math.abs(2 * o - r) : 9e9) / r; if (dd <= 0.03) list.push([dd, DB[k].name]);
+          });
+          if (list.length) out.cand[ft.key] = list.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+        });
+      }
+    }
+    const strong = best && best.snr >= sens() && best.h >= 1;
+    out.state = strong ? 'bad' : (best && best.snr >= warn) || kurt >= 12 ? 'warn' : 'ok';
+    return out;
+  }
+  function explainExplore(ex) {
+    const L = [];
+    const kl = ex.kurt >= 12 ? T('alta') : ex.kurt >= 5 ? T('algo alta') : T('normal');
+    L.push(T('Impulsividad (curtosis {0}): {1}.', ex.kurt.toFixed(1), kl));
+    if (ex.family) {
+      const f = ex.family;
+      L.push(f.ratio ? T('Golpes periódicos a {0} Hz ({1}× el giro), {2} dB sobre el ruido.', f.f.toFixed(1), f.ratio.toFixed(2), f.snr.toFixed(0))
+        : T('Golpes periódicos a {0} Hz, {1} dB sobre el ruido (sin RPM no se puede comparar con rodamientos).', f.f.toFixed(1), f.snr.toFixed(0)));
+      if (f.ratio) {
+        L.push(ex.side ? T('Tiene bandas laterales a ±1× giro: típico de pista interna.') : T('No tiene bandas laterales del giro: típico de pista externa, bolas o jaula.'));
+        const keys = Object.keys(ex.cand);
+        if (keys.length) keys.forEach(k => { const ft = FAULTS.find(x => x.key === k); L.push(T('Compatible con {0}: {1}', T(ft.name), ex.cand[k].slice(0, 5).join(', ') + (ex.cand[k].length > 5 ? '…' : ''))); });
+        else L.push(T('Ningún modelo de la base coincide con esa frecuencia: puede ser otro rodamiento o un problema distinto.'));
+      }
+    } else L.push(T('No se ve ningún golpe periódico claro: no hay indicios de fallo de rodamiento.'));
+    if (ex.rotation) L.push(T('Hay energía en múltiplos del giro (1×–4×): puede ser desequilibrio o desalineación, no un rodamiento.'));
+    L.push(T('Con estos datos no se puede saber cuántos rodamientos hay ni cuál es: solo si hay un fallo y de qué tipo. Para localizarlo, graba pegando el micrófono a cada rodamiento.'));
+    return L;
   }
 
   // ---------- Análisis de lo grabado ----------
@@ -150,6 +218,7 @@
     }
     for (let k = 0; k < avgEnv.length; k++) avgEnv[k] /= nw;
     const envAvg = Float32Array.from(avgEnv);
+    const ex = explore(envAvg, fs, n, rpm, kurtSum / nw);
     // 5) resultados por rodamiento sobre el espectro promedio (con reparto de armónicos coincidentes)
     const results = bear.map(b => ({ i: b.i, name: b.name, model: b.model, modelName: b.modelName, quality: b.quality, ratio: b.ratio, faults: [], state: 'ok', notes: [] }));
     if (rpm) {
@@ -176,20 +245,20 @@
           if (ci === bi) return; // dentro del mismo rodamiento ya se reparten los armónicos
           for (let m1 = 1; m1 <= 2; m1++) for (let m2 = 1; m2 <= 2; m2++) {
             const a = f.hz * m1, c = g.hz * m2;
-            if (Math.abs(a - c) <= 0.03 * Math.max(a, c)) { const t = `${rc.name} (${g.name})`; if (!f.ambig.includes(t)) f.ambig.push(t); }
+            if (Math.abs(a - c) <= 0.03 * Math.max(a, c)) { const t = `${rc.name} (${T(g.name)})`; if (!f.ambig.includes(t)) f.ambig.push(t); }
           }
         }));
-        const f1 = bear[bi].f1; for (let m = 1; m <= 4; m++) if (f1 && Math.abs(f.hz - f1 * m) <= 0.03 * f.hz && m > 0) { f.ambig.push(`${m}× giro del eje`); break; }
+        const f1 = bear[bi].f1; for (let m = 1; m <= 4; m++) if (f1 && Math.abs(f.hz - f1 * m) <= 0.03 * f.hz && m > 0) { f.ambig.push(T('{0}× giro del eje', m)); break; }
       }));
       results.forEach(rb => {
         const order = { ok: 0, warn: 1, bad: 2 };
         rb.state = rb.faults.reduce((s, f) => order[f.state] > order[s] ? f.state : s, 'ok');
         const worst = rb.faults.filter(f => f.snr > -50).sort((a, b) => b.snr - a.snr)[0]; rb.worst = worst || null;
         if (rb.state !== 'ok' && worst) {
-          if (worst.ambig.length) rb.notes.push('Dudoso: la frecuencia coincide con ' + worst.ambig.join(', ') + '. Mide también cerca del otro rodamiento.');
-          if (worst.pers < 0.5) rb.notes.push('Señal intermitente: aparece en menos de la mitad de la grabación.');
+          if (worst.ambig.length) rb.notes.push({ t: T('Dudoso: la frecuencia coincide con {0}. Mide también cerca del otro rodamiento.', worst.ambig.join(', ')), d: true });
+          if (worst.pers < 0.5) rb.notes.push({ t: T('Señal intermitente: aparece en menos de la mitad de la grabación.') });
         }
-        if (rb.quality !== 'ref') rb.notes.push('Geometría del modelo estimada: confirma las frecuencias con la ficha del fabricante.');
+        if (rb.quality !== 'ref') rb.notes.push({ t: T('Geometría del modelo estimada: confirma las frecuencias con la ficha del fabricante.') });
       });
     }
     // 6) curva de envolvente para el informe (máx. 480 puntos)
@@ -198,26 +267,28 @@
     let mx = 1e-12; for (let k = 3; k < kmax; k++) if (envAvg[k] > mx) mx = envAvg[k];
     for (let p = 0; p < pts; p++) { let m = 0; const k0 = Math.floor(3 + p * (kmax - 3) / pts), k1 = Math.floor(3 + (p + 1) * (kmax - 3) / pts); for (let k = k0; k <= k1; k++) if (envAvg[k] > m) m = envAvg[k]; plot.push(+(m / mx).toFixed(3)); }
     const order = { ok: 0, warn: 1, bad: 2 };
-    const worst = results.reduce((s, r) => order[r.state] > order[s] ? r.state : s, 'ok');
+    let worst = results.reduce((s, r) => order[r.state] > order[s] ? r.state : s, 'ok');
+    if (order[ex.state] > order[worst]) worst = ex.state;
     return {
       id: 'r' + Date.now(), ts: new Date().toISOString(), point: opt.point, duration: Math.round(x.length / fs), fs, mode: S.mode,
       mic: $('micInfo').textContent, rpm: rpm || 0, rpmSrc, rpmConf, band, kurt: kurtSum / nw, windows: nw, sens: sens(),
-      level: S.levelDb, plot, fmaxEnv, results, worst, machine: machine.name
+      level: S.levelDb, plot, fmaxEnv, results, worst, machine: machine.name,
+      explore: { state: ex.state, lines: explainExplore(ex), f: ex.family ? ex.family.f : 0 }
     };
   }
 
   // ---------- Lista de grabaciones ----------
-  const STX = { ok: 'Normal', warn: 'Atención', bad: 'Fallo probable' };
-  function pointName(r) { return r.point >= 0 && r.results[r.point] ? r.results[r.point].name : 'Toda la máquina'; }
+  const STX = { ok: T('Normal'), warn: T('Atención'), bad: T('Fallo probable') };
+  function pointName(r) { return r.point >= 0 && r.results[r.point] ? r.results[r.point].name : T('Toda la máquina'); }
   function renderRecs() {
     const l = $('recList'); l.innerHTML = '';
-    if (!recs.length) { l.innerHTML = '<div class="muted small">Aún no hay grabaciones.</div>'; return; }
+    if (!recs.length) { l.innerHTML = '<div class="muted small">' + T('Aún no hay grabaciones.') + '</div>'; return; }
     recs.forEach((r, i) => {
       const d = document.createElement('div'); d.className = 'rrow';
-      const t = new Date(r.ts).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-      d.innerHTML = `<span><b>${esc(pointName(r))}</b> · ${r.duration} s · ${Math.round(r.rpm)} RPM · ${t}${r.mode === 'demo' ? ' · demo' : ''}</span>
+      const t = new Date(r.ts).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
+      d.innerHTML = `<span><b>${esc(pointName(r))}</b> · ${r.duration} s · ${Math.round(r.rpm)} RPM · ${t}${r.mode === 'demo' ? ' · ' + T('demo') : ''}</span>
         <span class="chip ${r.worst}">${STX[r.worst]}</span>
-        <button data-wav="${i}" ${audio[r.id] ? '' : 'disabled title="El audio solo se guarda mientras la página está abierta"'}>WAV</button>
+        <button data-wav="${i}" ${audio[r.id] ? '' : 'disabled title="' + esc(T('El audio solo se guarda mientras la página está abierta')) + '"'}>WAV</button>
         <button data-rm="${i}" title="Borrar">✕</button>`;
       l.appendChild(d);
     });
@@ -227,7 +298,11 @@
     if (w !== undefined) { const r = recs[+w]; if (audio[r.id]) download(`grabacion_${r.id}.wav`, wav(audio[r.id], r.fs), 'audio/wav'); }
     if (rm !== undefined) { const r = recs.splice(+rm, 1)[0]; delete audio[r.id]; saveRecs(); renderRecs(); }
   });
-  $('btnRecClear').addEventListener('click', () => { recs = []; Object.keys(audio).forEach(k => delete audio[k]); saveRecs(); renderRecs(); setMsg('Grabaciones borradas.'); });
+  $('btnRecClear').addEventListener('click', () => { recs = []; Object.keys(audio).forEach(k => delete audio[k]); saveRecs(); renderRecs(); setMsg(T('Grabaciones borradas.')); });
+  function showExplore(r) {
+    const b = $('exploreBox'); if (!r || !r.explore) { b.innerHTML = ''; return; }
+    b.innerHTML = '<b>' + esc(T('Análisis sin conocer el rodamiento')) + '</b><ul>' + r.explore.lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>';
+  }
   $('btnRec').addEventListener('click', record);
 
   function wav(x, fs) {
@@ -257,30 +332,30 @@
       const own = per.filter(p => p.own).sort((a, b) => b.snr - a.snr)[0] || null;
       let state = 'ok', notes = [], where = '';
       const ref = own || best;
-      if (!per.length) { state = 'none'; notes.push('Sin mediciones.'); }
+      if (!per.length) { state = 'none'; notes.push({ t: T('Sin mediciones.') }); }
       else {
         if (own) {
           state = own.rb.state; where = pointName(own.rec);
-          if (state !== 'ok' && best !== own && best.snr > own.snr + 6 && best.rb.state !== 'ok') { state = 'doubt'; notes.push(`La señal es mucho más fuerte en «${pointName(best.rec)}» que en su propio punto: puede venir de otro rodamiento.`); }
-          else if (state === 'ok' && best !== own && best.rb.state !== 'ok') notes.push(`Se ve una firma parecida en «${pointName(best.rec)}», pero no en su propio punto: lo más probable es que no sea de este rodamiento.`);
+          if (state !== 'ok' && best !== own && best.snr > own.snr + 6 && best.rb.state !== 'ok') { state = 'doubt'; notes.push({ t: T('La señal es mucho más fuerte en «{0}» que en su propio punto: puede venir de otro rodamiento.', pointName(best.rec)), d: true }); }
+          else if (state === 'ok' && best !== own && best.rb.state !== 'ok') notes.push({ t: T('Se ve una firma parecida en «{0}», pero no en su propio punto: lo más probable es que no sea de este rodamiento.', pointName(best.rec)) });
         } else {
           state = best.rb.state !== 'ok' ? 'doubt' : 'none'; where = pointName(best.rec);
-          notes.push('No hay medición en su propio punto. Graba con el micrófono pegado a este rodamiento.');
+          notes.push({ t: T('No hay medición en su propio punto. Graba con el micrófono pegado a este rodamiento.') });
         }
-        ref.rb.notes.forEach(n => { if (!notes.includes(n)) notes.push(n); });
+        ref.rb.notes.forEach(n => { if (!notes.some(m => m.t === n.t)) notes.push(n); });
       }
-      return { b, bi, per, own, best, ref, state, notes, where, doubt: notes.some(n => n.startsWith('Dudoso') || n.startsWith('La señal es mucho')) };
+      return { b, bi, per, own, best, ref, state, notes, where, doubt: notes.some(n => n.d) };
     });
     return out;
   }
   const RECO = {
-    ok: 'Sin firmas de fallo. Seguir con el control habitual y repetir la medida en el mismo punto para tener tendencia.',
-    warn: 'Aparece una firma débil. Repetir la medida en 1-2 semanas en el mismo punto y comprobar con un acelerómetro si es posible.',
-    bad: 'Firma clara de fallo. Programar inspección o cambio y confirmar con un analizador de vibraciones.',
-    doubt: 'No se puede asegurar cuál rodamiento es. Medir de nuevo pegando el micrófono a cada uno y comparar.',
-    none: 'Sin datos.'
+    ok: T('Sin firmas de fallo. Seguir con el control habitual y repetir la medida en el mismo punto para tener tendencia.'),
+    warn: T('Aparece una firma débil. Repetir la medida en 1-2 semanas en el mismo punto y comprobar con un acelerómetro si es posible.'),
+    bad: T('Firma clara de fallo. Programar inspección o cambio y confirmar con un analizador de vibraciones.'),
+    doubt: T('No se puede asegurar cuál rodamiento es. Medir de nuevo pegando el micrófono a cada uno y comparar.'),
+    none: T('Sin datos.')
   };
-  const LBL = { ok: 'Normal', warn: 'Atención', bad: 'Fallo probable', doubt: 'Dudoso', none: 'Sin medir' };
+  const LBL = { ok: T('Normal'), warn: T('Atención'), bad: T('Fallo probable'), doubt: T('Dudoso'), none: T('Sin medir') };
   const COL = { ok: '#16a34a', warn: '#d97706', bad: '#dc2626', doubt: '#7c3aed', none: '#6b7280' };
 
   function svgEnv(r) {
@@ -300,54 +375,57 @@
     const order = { none: 0, ok: 1, warn: 2, doubt: 3, bad: 4 };
     const overall = sum.reduce((s, x) => order[x.state] > order[s] ? x.state : s, 'none');
     const h = [];
-    h.push(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe ${esc(machine.name)}</title><style>
+    h.push(`<!DOCTYPE html><html lang="${A.LANG}"><head><meta charset="utf-8"><title>${esc(T('Informe {0}', machine.name))}</title><style>
 body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#0f172a;max-width:860px;margin:24px auto;padding:0 16px}
 h1{font-size:22px;margin:0}h2{font-size:16px;border-bottom:2px solid #e2e8f0;padding-bottom:4px;margin-top:26px}h3{font-size:14px;margin:14px 0 4px}
 table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left;vertical-align:top;font-size:13px}th{background:#f1f5f9}
 .pill{display:inline-block;color:#fff;border-radius:99px;padding:1px 10px;font-weight:700;font-size:12px}.muted{color:#64748b;font-size:12px}
 .note{background:#fffbeb;border:1px solid #fde68a;padding:6px 10px;border-radius:6px;margin:4px 0;font-size:13px}
 .btn{position:fixed;top:10px;right:10px}@media print{.btn{display:none}body{margin:0}h2{break-after:avoid}.rec{break-inside:avoid}}</style></head><body>
-<button class="btn" onclick="print()">Imprimir / PDF</button>
-<h1>Informe de estado de rodamientos</h1>
-<div class="muted">Máquina: <b>${esc(machine.name)}</b> · Fecha: ${now.toLocaleString('es-ES')} · Grabaciones: ${recs.length} · Generado por Analizador de Rodamientos Pro v2.1</div>
-<h2>Resumen</h2>
-<p>Estado general: <span class="pill" style="background:${COL[overall]}">${LBL[overall]}</span></p>
-<table><tr><th>Rodamiento</th><th>Modelo</th><th>Estado</th><th>Fallo sospechado</th><th>Medido en</th><th>Qué hacer</th></tr>`);
+<button class="btn" onclick="print()">${esc(T('Imprimir / PDF'))}</button>
+<h1>${esc(T('Informe de estado de rodamientos'))}</h1>
+<div class="muted">${esc(T('Máquina'))}: <b>${esc(machine.name)}</b> · ${esc(T('Fecha'))}: ${now.toLocaleString(LOC)} · ${esc(T('Grabaciones'))}: ${recs.length} · ${esc(T('Generado por Analizador de Rodamientos Pro v2.3'))}</div>
+<h2>${esc(T('Resumen'))}</h2>
+<p>${esc(T('Estado general'))}: <span class="pill" style="background:${COL[overall]}">${LBL[overall]}</span></p>
+<table><tr><th>${esc(T('Rodamiento'))}</th><th>${esc(T('Modelo'))}</th><th>${esc(T('Estado'))}</th><th>${esc(T('Fallo sospechado'))}</th><th>${esc(T('Medido en'))}</th><th>${esc(T('Qué hacer'))}</th></tr>`);
     sum.forEach(x => {
-      const wf = x.ref && x.ref.rb.worst && x.state !== 'ok' && x.state !== 'none' ? `${esc(x.ref.rb.worst.name)} (+${x.ref.rb.worst.snr.toFixed(0)} dB)` : '—';
+      const wf = x.ref && x.ref.rb.worst && x.state !== 'ok' && x.state !== 'none' ? `${esc(T(x.ref.rb.worst.name))} (+${x.ref.rb.worst.snr.toFixed(0)} dB)` : '—';
       h.push(`<tr><td><b>${esc(x.b.name)}</b></td><td>${esc((DB[x.b.model] || {}).name || x.b.model)}</td><td><span class="pill" style="background:${COL[x.state]}">${LBL[x.state]}</span></td><td>${wf}</td><td>${esc(x.where || '—')}</td><td>${esc(RECO[x.state])}</td></tr>`);
     });
     h.push('</table>');
-    sum.filter(x => x.notes.length).forEach(x => { x.notes.forEach(n => h.push(`<div class="note"><b>${esc(x.b.name)}:</b> ${esc(n)}</div>`)); });
-    h.push('<h2>Detalle por grabación</h2>');
+    sum.filter(x => x.notes.length).forEach(x => { x.notes.forEach(n => h.push(`<div class="note"><b>${esc(x.b.name)}:</b> ${esc(n.t)}</div>`)); });
+    h.push(`<h2>${esc(T('Detalle por grabación'))}</h2>`);
     recs.forEach((r, i) => {
-      h.push(`<div class="rec"><h3>${i + 1}. Punto: ${esc(pointName(r))} · ${new Date(r.ts).toLocaleString('es-ES')}</h3>
-<div class="muted">${r.duration} s · eje ${Math.round(r.rpm)} RPM (${esc(r.rpmSrc)}) · banda ${Math.round(r.band[0])}–${Math.round(r.band[1])} Hz · curtosis ${r.kurt.toFixed(1)} · ${r.windows} ventanas · umbral ${r.sens} dB${r.mode === 'demo' ? ' · <b>DATOS SIMULADOS</b>' : ''}<br>${esc(r.mic)}</div>${svgEnv(r)}
-<table><tr><th>Rodamiento</th><th>Fallo</th><th>Frecuencia</th><th>Señal sobre ruido</th><th>Presencia</th><th>Estado</th></tr>`);
+      const src = r.rpmSrc === 'manual' ? T('manual') : r.rpmSrc === 'auto' ? T('auto') : T('en vivo');
+      h.push(`<div class="rec"><h3>${i + 1}. ${esc(T('Punto'))}: ${esc(pointName(r))} · ${new Date(r.ts).toLocaleString(LOC)}</h3>
+<div class="muted">${r.duration} s · ${esc(T('eje {0} RPM ({1})', Math.round(r.rpm), src))} · ${esc(T('banda {0}–{1} Hz · curtosis {2} · {3} ventanas · umbral {4} dB', Math.round(r.band[0]), Math.round(r.band[1]), r.kurt.toFixed(1), r.windows, r.sens))}${r.mode === 'demo' ? ' · <b>' + esc(T('DATOS SIMULADOS')) + '</b>' : ''}<br>${esc(r.mic)}</div>${svgEnv(r)}
+${r.explore ? '<div class="note"><b>' + esc(T('Análisis sin conocer el rodamiento')) + ':</b><ul style="margin:4px 0 0 18px">' + r.explore.lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul></div>' : ''}
+<table><tr><th>${esc(T('Rodamiento'))}</th><th>${esc(T('Fallo'))}</th><th>${esc(T('Frecuencia'))}</th><th>${esc(T('Señal sobre ruido'))}</th><th>${esc(T('Presencia'))}</th><th>${esc(T('Estado'))}</th></tr>`);
       r.results.forEach(rb => rb.faults.forEach(f => {
         if (f.snr < -50) return;
-        h.push(`<tr><td>${esc(rb.name)}</td><td>${esc(f.name)}</td><td>${f.hz.toFixed(1)} Hz</td><td>${f.snr.toFixed(0)} dB</td><td>${f.state === 'ok' ? '—' : Math.round(f.pers * 100) + ' %'}</td><td style="color:${COL[f.state]};font-weight:700">${LBL[f.state]}${f.ambig.length ? ' (dudoso: ' + esc(f.ambig.join(', ')) + ')' : ''}</td></tr>`);
+        h.push(`<tr><td>${esc(rb.name)}</td><td>${esc(T(f.name))}</td><td>${f.hz.toFixed(1)} Hz</td><td>${f.snr.toFixed(0)} dB</td><td>${f.state === 'ok' ? '—' : Math.round(f.pers * 100) + ' %'}</td><td style="color:${COL[f.state]};font-weight:700">${LBL[f.state]}${f.ambig.length ? ' (' + esc(T('dudoso: {0}', f.ambig.join(', '))) + ')' : ''}</td></tr>`);
       }));
       h.push('</table></div>');
     });
-    h.push(`<h2>Cómo leer este informe</h2>
-<ul><li><b>Señal sobre ruido</b>: cuánto sobresale la frecuencia del fallo respecto al ruido de alrededor en el espectro de la envolvente.</li>
-<li><b>Presencia</b>: porcentaje de la grabación en que aparece. Un fallo real suele estar casi siempre.</li>
-<li><b>Dudoso</b>: la frecuencia de un rodamiento coincide con la de otro o con un armónico del giro.</li></ul>
-<div class="note">Este análisis es indicativo. Un micrófono de móvil o PC oye mal las frecuencias bajas y no sustituye a un acelerómetro ni a un analizador certificado. Las frecuencias de modelos con geometría estimada pueden variar según el fabricante.</div>
+    h.push(`<h2>${esc(T('Cómo leer este informe'))}</h2>
+<ul><li><b>${esc(T('Señal sobre ruido'))}</b>: ${esc(T('cuánto sobresale la frecuencia del fallo respecto al ruido de alrededor en el espectro de la envolvente.'))}</li>
+<li><b>${esc(T('Presencia'))}</b>: ${esc(T('porcentaje de la grabación en que aparece. Un fallo real suele estar casi siempre.'))}</li>
+<li><b>${esc(T('Dudoso'))}</b>: ${esc(T('la frecuencia de un rodamiento coincide con la de otro o con un armónico del giro.'))}</li></ul>
+<div class="note">${esc(T('Este análisis es indicativo. Un micrófono de móvil o PC oye mal las frecuencias bajas y no sustituye a un acelerómetro ni a un analizador certificado. Las frecuencias de modelos con geometría estimada pueden variar según el fabricante.'))}</div>
 </body></html>`);
     return h.join('\n');
   }
   $('btnReport').addEventListener('click', () => {
-    if (!recs.length) { setMsg('Graba al menos un punto para generar el informe.'); return; }
+    if (!recs.length) { setMsg(T('Graba al menos un punto para generar el informe.')); return; }
     const w = window.open('', '_blank'); const html = buildReport();
     if (w) { w.document.open(); w.document.write(html); w.document.close(); } else download(`informe_${Date.now()}.html`, html, 'text/html');
   });
   $('btnReportDl').addEventListener('click', () => {
-    if (!recs.length) { setMsg('Graba al menos un punto para generar el informe.'); return; }
+    if (!recs.length) { setMsg(T('Graba al menos un punto para generar el informe.')); return; }
     download(`informe_${machine.name.replace(/[^\w-]+/g, '_')}_${new Date().toISOString().slice(0, 10)}.html`, buildReport(), 'text/html');
   });
 
   renderMachine(); renderRecs();
   window.__machine = { analyze, buildReport, summarize, get recs() { return recs; }, get machine() { return machine; }, set machine(v) { machine = v; renderMachine(); } };
 })();
+
